@@ -95,9 +95,9 @@
         name: 'Zone 1 · Recovery',
         color: 'var(--z1)',
         hr: '50–60% Max HR',
-        lowKm: base5kPaceKm + 80,
+        lowKm: base5kPaceKm + 82,
         highKm: base5kPaceKm + 105,
-        why: 'Active recovery & warmups. Keeps blood flowing with zero stress.'
+        why: 'Very light jog or walk-jog. Keeps blood moving with zero stress.'
       },
       {
         id: 'z2',
@@ -106,34 +106,34 @@
         hr: '60–75% Max HR',
         lowKm: base5kPaceKm + 55,
         highKm: base5kPaceKm + 80,
-        why: '80% of your weekly volume. Builds capillaries & aerobic engine.'
+        why: 'Most of your weekly runs. Builds stamina so you can run further.'
       },
       {
         id: 'z3',
-        name: 'Zone 3 · Half / Steady',
+        name: 'Zone 3 · Steady / Half',
         color: 'var(--z3)',
         hr: '75–82% Max HR',
-        lowKm: baseHalfPaceKm + 4,
-        highKm: baseHalfPaceKm + 16,
-        why: 'Half-marathon rhythm. Use purposefully in long-run finishes.'
+        lowKm: base5kPaceKm + 28,
+        highKm: base5kPaceKm + 42,
+        why: 'Half-marathon rhythm. Great for strong finishes on long runs.'
       },
       {
         id: 'z4',
-        name: 'Zone 4 · Threshold (T)',
+        name: 'Zone 4 · Threshold (Tempo)',
         color: 'var(--z4)',
         hr: '83–90% Max HR',
-        lowKm: base10kPaceKm + 4,
-        highKm: base10kPaceKm + 16,
-        why: 'Comfortably hard (~1-hr race effort). Raises lactate threshold.'
+        lowKm: base5kPaceKm + 10,
+        highKm: base5kPaceKm + 22,
+        why: 'Comfortably hard (~1-hr race effort). Stops you from fading late.'
       },
       {
         id: 'z5',
         name: 'Zone 5 · VO2max / Speed',
         color: 'var(--z5)',
         hr: '91–100% Max HR',
-        lowKm: baseMilePaceKm - 4,
+        lowKm: Math.min(baseMilePaceKm - 2, base5kPaceKm - 12),
         highKm: base5kPaceKm + 2,
-        why: 'Max aerobic power & running economy (5K to 1-Mile effort).'
+        why: 'Fast 5K to 1-Mile effort. Builds top-end speed & power.'
       }
     ];
 

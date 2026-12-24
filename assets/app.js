@@ -75,7 +75,9 @@
     const effectiveMile = state.mileSec || anchor5k * Math.pow(d1 / d5, 1.06);
     const effective5k = state.fiveKSec || anchor5k;
     const effective10k = state.tenKSec || anchor5k * Math.pow(d10 / d5, 1.06);
-    const effectiveHalf = anchor5k * Math.pow(dHalf / d5, 1.06);
+    const effectiveHalf = state.tenKSec
+      ? state.tenKSec * Math.pow(dHalf / d10, 1.06)
+      : effective5k * Math.pow(dHalf / d5, 1.06);
 
     let tendency = 'Balanced';
     if (state.mileSec && state.tenKSec) {

@@ -57,14 +57,12 @@
     return `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  // Computes a complete personal profile from 1 Mile, 5K, and/or 10K times
-  // Uses Riegel (1.06) + Jack Daniels VDOT zone relationships
   function computeProfile(state) {
     const d1 = KM_PER_MI;
     const d5 = 5;
     const d10 = 10;
+    const dHalf = 21.0975;
 
-    // Anchor 5K equivalent from whichever distances the user provided
     const estimates5k = [];
     if (state.mileSec) estimates5k.push(state.mileSec * Math.pow(d5 / d1, 1.06));
     if (state.fiveKSec) estimates5k.push(state.fiveKSec);
@@ -72,26 +70,25 @@
 
     const anchor5k = estimates5k.length
       ? estimates5k.reduce((a, b) => a + b, 0) / estimates5k.length
-      : 24 * 60 + 30; // 24:30 fallback
+      : 24 * 60 + 30;
 
     const effectiveMile = state.mileSec || anchor5k * Math.pow(d1 / d5, 1.06);
     const effective5k = state.fiveKSec || anchor5k;
     const effective10k = state.tenKSec || anchor5k * Math.pow(d10 / d5, 1.06);
+    const effectiveHalf = anchor5k * Math.pow(dHalf / d5, 1.06);
 
-    // Detect runner tendency if both Mile and 10K (or 5K) are known
     let tendency = 'Balanced';
     if (state.mileSec && state.tenKSec) {
       const ratio = state.tenKSec / state.mileSec;
-      // Riegel expected ratio (10 / 1.609344)^1.06 ≈ 6.95
-      if (ratio > 7.18) tendency = 'Speed-Oriented (focus on aerobic endurance)';
-      else if (ratio < 6.72) tendency = 'Endurance-Oriented (focus on VO2max speed)';
+      if (ratio > 7.18) tendency = 'Speed-Oriented (build aerobic endurance)';
+      else if (ratio < 6.72) tendency = 'Endurance-Oriented (build VO2max speed)';
     }
 
     const base5kPaceKm = effective5k / 5;
     const base10kPaceKm = effective10k / 10;
+    const baseHalfPaceKm = effectiveHalf / dHalf;
     const baseMilePaceKm = effectiveMile / KM_PER_MI;
 
-    // 5-Zone model grounded in Jack Daniels VDOT & 80/20 Polarized Training
     const zones = [
       {
         id: 'z1',
@@ -113,12 +110,12 @@
       },
       {
         id: 'z3',
-        name: 'Zone 3 · Moderate / Marathon',
+        name: 'Zone 3 · Half / Steady',
         color: 'var(--z3)',
         hr: '75–82% Max HR',
-        lowKm: base5kPaceKm + 32,
-        highKm: base5kPaceKm + 48,
-        why: 'Steady aerobic power. Keep limited in 80/20 polarized weeks.'
+        lowKm: baseHalfPaceKm + 4,
+        highKm: baseHalfPaceKm + 16,
+        why: 'Half-marathon rhythm. Use purposefully in long-run finishes.'
       },
       {
         id: 'z4',
@@ -168,7 +165,7 @@
         paceLowKm: zones[3].lowKm,
         paceHighKm: zones[3].highKm,
         hr: '83–90% Max HR',
-        science: 'Jack Daniels Threshold (T) pace sits right around your 1-hour race effort. Training here teaches your muscles to clear lactate faster so your 5K and 10K paces feel sustainable longer.',
+        science: 'Jack Daniels Threshold (T) pace sits right around your 1-hour race effort. Training here teaches your muscles to clear lactate faster so your 5K, 10K, and Half Marathon paces feel sustainable longer.',
         svgType: 'tempo',
         workouts: [
           { title: '20-Min Continuous Tempo', detail: '10 min Easy warmup, 20 min @ Threshold, 10 min Easy cooldown.' },
@@ -230,27 +227,27 @@
       'long-run': {
         slug: 'long-run',
         name: 'Long Run',
-        tagline: 'Endurance durability anchored to Zone 2',
+        tagline: 'Endurance durability anchored to Zone 2 & Half pace',
         paceLowKm: zones[1].lowKm - 5,
         paceHighKm: zones[1].highKm,
         hr: '70–78% Max HR',
-        science: 'Even for a 5K, a weekly 50–70 minute aerobic long run strengthens slow-twitch muscle fibers, tendons, and glycogen efficiency so your form holds in the final kilometer.',
+        science: 'A weekly 50–95 minute aerobic long run strengthens slow-twitch muscle fibers, tendons, and glycogen efficiency so your form holds in the final kilometers of a 5K, 10K, or Half Marathon.',
         svgType: 'long',
         workouts: [
           { title: '55-Min Steady Long', detail: 'Keep the entire run conversational in Zone 2.' },
-          { title: '10 km Progressive', detail: '8 km @ Easy Zone 2, finish final 2 km @ Threshold.' },
-          { title: '60-Min Out & Back', detail: 'Run 30 min relaxed out, negative-split 30 min back.' }
+          { title: '12 km Progressive', detail: '9 km @ Easy Zone 2, finish final 3 km @ Half/Tempo.' },
+          { title: '75-Min Half Builder', detail: 'Steady Zone 2 with 2 × 10 min @ Half Marathon pace.' }
         ],
         signatureLaps: [
           { label: 'Km 1–4 Easy Start', km: 4.0, paceKm: zones[1].highKm },
           { label: 'Km 5–8 Steady Zone 2', km: 4.0, paceKm: zones[1].lowKm },
-          { label: 'Km 9–10 Fast Finish', km: 2.0, paceKm: zones[3].highKm }
+          { label: 'Km 9–10 Fast Finish', km: 2.0, paceKm: zones[2].lowKm }
         ]
       },
       'race-pace': {
         slug: 'race-pace',
         name: 'Race Pace',
-        tagline: 'Dialed-in splits for your 1 Mile, 5K & 10K goals',
+        tagline: 'Dialed-in splits for your 1 Mile, 5K, 10K & Half goals',
         paceLowKm: base5kPaceKm - 2,
         paceHighKm: base5kPaceKm + 2,
         hr: '90–96% Max HR',
@@ -258,7 +255,7 @@
         svgType: 'race',
         workouts: [
           { title: '3 × 1 km @ 5K Pace', detail: '3 × 1 km locked on 5K pace with 2 min easy jog.' },
-          { title: 'Mile + 5K Combo', detail: '2 × 800m @ 5K pace, then 2 × 400m @ 1-Mile pace.' },
+          { title: 'Half Pace Cruise', detail: '3 × 2 km @ Half Marathon pace with 90s easy jog.' },
           { title: 'Race-Week Sharpener', detail: '3 × 400m @ 5K pace with 90s rest, 3 days before race.' }
         ],
         signatureLaps: [
@@ -276,46 +273,69 @@
       effectiveMile,
       effective5k,
       effective10k,
+      effectiveHalf,
       tendency,
       base5kPaceKm,
       base10kPaceKm,
+      baseHalfPaceKm,
       baseMilePaceKm,
       zones,
       methods
     };
   }
 
+  // Human, warm, expressive SVG illustrations
   function getMethodSvg(type) {
     const svgs = {
-      easy: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <path d="M8 52 Q 60 46, 110 48 T 212 45" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
-        <path d="M8 52 Q 60 46, 110 48 T 212 45 L 212 68 L 8 68 Z" fill="rgba(52,211,153,0.14)"/>
+      easy: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <defs><linearGradient id="gEasy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs>
+        <circle cx="194" cy="24" r="14" fill="#fbbf24" opacity="0.25"/>
+        <circle cx="194" cy="24" r="8" fill="#fbbf24" opacity="0.75"/>
+        <path d="M8 76 Q 65 56, 125 64 T 232 54 L 232 92 L 8 92 Z" fill="url(#gEasy)"/>
+        <path d="M8 76 Q 65 56, 125 64 T 232 54" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(88, 22)" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="14" cy="6" r="4.5" fill="#f8f5f0" stroke="none"/>
+          <path d="M13 12 L 10 26 L 2 38 M 10 26 L 20 35 L 24 41 M 12 16 L 22 19 M 12 16 L 4 21"/>
+        </g>
       </svg>`,
-      tempo: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <path d="M8 56 L 44 56 L 56 26 L 164 26 L 176 56 L 212 56" fill="none" stroke="#fb923c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M56 26 L 164 26 L 176 56 L 44 56 Z" fill="rgba(251,146,60,0.14)"/>
+      tempo: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <path d="M10 78 L 52 78 L 68 42 L 172 42 L 188 78 L 230 78" fill="none" stroke="#fb923c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M52 78 L 68 42 L 172 42 L 188 78 Z" fill="rgba(251,146,60,0.16)"/>
+        <g transform="translate(106, 6)" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="15" cy="5" r="4.5" fill="#f8f5f0" stroke="none"/>
+          <path d="M14 11 L 9 23 L 1 33 M 9 23 L 20 30 L 25 36 M 12 15 L 22 14 M 12 15 L 3 19"/>
+        </g>
       </svg>`,
-      intervals: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <rect x="14" y="48" width="18" height="16" rx="3" fill="#34d399" opacity="0.6"/>
-        <rect x="42" y="14" width="22" height="50" rx="4" fill="#fb7185"/>
-        <rect x="72" y="50" width="14" height="14" rx="3" fill="#60a5fa" opacity="0.5"/>
-        <rect x="94" y="14" width="22" height="50" rx="4" fill="#fb7185"/>
-        <rect x="124" y="50" width="14" height="14" rx="3" fill="#60a5fa" opacity="0.5"/>
-        <rect x="146" y="14" width="22" height="50" rx="4" fill="#fb7185"/>
-        <rect x="176" y="48" width="24" height="16" rx="3" fill="#34d399" opacity="0.6"/>
+      intervals: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <rect x="18" y="62" width="22" height="22" rx="5" fill="#34d399" opacity="0.45"/>
+        <rect x="48" y="26" width="26" height="58" rx="6" fill="#f43f5e" opacity="0.85"/>
+        <rect x="82" y="64" width="16" height="20" rx="5" fill="#6ee7b7" opacity="0.4"/>
+        <rect x="106" y="22" width="26" height="62" rx="6" fill="#f43f5e"/>
+        <rect x="140" y="64" width="16" height="20" rx="5" fill="#6ee7b7" opacity="0.4"/>
+        <rect x="164" y="26" width="26" height="58" rx="6" fill="#f43f5e" opacity="0.85"/>
+        <rect x="198" y="62" width="24" height="22" rx="5" fill="#34d399" opacity="0.45"/>
+        <path d="M104 12 L 134 12" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
       </svg>`,
-      fartlek: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <path d="M8 52 L 32 52 L 42 20 L 58 20 L 68 48 L 86 48 L 96 16 L 116 16 L 126 48 L 144 48 L 154 22 L 172 22 L 182 52 L 212 52" fill="none" stroke="#a78bfa" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      fartlek: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <path d="M10 72 C 30 72, 34 30, 54 30 C 74 30, 76 68, 96 68 C 116 68, 120 22, 140 22 C 160 22, 162 68, 182 68 C 202 68, 206 36, 230 36" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="54" cy="30" r="4.5" fill="#f97316"/>
+        <circle cx="140" cy="22" r="5" fill="#f43f5e"/>
+        <circle cx="230" cy="36" r="4.5" fill="#34d399"/>
       </svg>`,
-      long: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <path d="M8 54 C 70 52, 130 46, 165 36 C 185 30, 198 22, 212 18" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-        <path d="M8 54 C 70 52, 130 46, 165 36 C 185 30, 198 22, 212 18 L 212 68 L 8 68 Z" fill="rgba(56,189,248,0.14)"/>
+      long: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <circle cx="56" cy="30" r="16" fill="#f97316" opacity="0.22"/>
+        <circle cx="56" cy="30" r="9" fill="#fbbf24" opacity="0.85"/>
+        <path d="M8 76 C 68 74, 125 60, 175 42 C 198 34, 214 28, 232 24" fill="none" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M8 76 C 68 74, 125 60, 175 42 C 198 34, 214 28, 232 24 L 232 90 L 8 90 Z" fill="rgba(249,115,22,0.12)"/>
       </svg>`,
-      race: `<svg viewBox="0 0 220 72" width="100%" height="72" aria-hidden="true">
-        <line x1="10" y1="30" x2="210" y2="30" stroke="#f1f5f9" stroke-width="3.5" stroke-dasharray="10 6" stroke-linecap="round"/>
-        <circle cx="40" cy="30" r="5" fill="#38bdf8"/>
-        <circle cx="110" cy="30" r="5" fill="#38bdf8"/>
-        <circle cx="180" cy="30" r="6" fill="#34d399"/>
+      race: `<svg viewBox="0 0 240 96" width="100%" height="92" aria-hidden="true">
+        <line x1="184" y1="14" x2="184" y2="82" stroke="#f8f5f0" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.6"/>
+        <path d="M12 64 L 184 52" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M184 52 Q 204 46, 224 54" stroke="#f97316" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <g transform="translate(154, 14)" stroke="#f8f5f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="15" cy="5" r="4.5" fill="#f8f5f0" stroke="none"/>
+          <path d="M14 11 L 10 23 L 2 34 M 10 23 L 21 29 L 26 36 M 12 15 L 24 12 M 12 15 L 3 20"/>
+        </g>
       </svg>`
     };
     return svgs[type] || svgs.easy;

@@ -141,58 +141,82 @@
       easy: {
         slug: 'easy',
         name: 'Easy / Zone 2',
-        tagline: 'Conversational aerobic base (80% of your week)',
+        tagline: 'Slow, comfortable running so your body builds stamina without getting tired.',
         paceLowKm: zones[1].lowKm,
         paceHighKm: zones[1].highKm,
         hr: '60–75% Max HR',
-        science: 'Based on 80/20 Polarized Training and Jack Daniels Easy (E) pace: running comfortably slow stimulates mitochondrial density and capillary growth without spiking cortisol or delaying recovery for your hard days.',
+        talkTest: 'Full sentences — you can chat normally with a friend.',
+        rpe: '2–3 / 10 (Feels super relaxed)',
+        science: 'Think of Easy runs as charging your battery. Running slow teaches your heart, lungs, and legs to go longer without wearing you down—so you still have fresh legs for your fast days.',
+        howTo: [
+          'Start slower than you think you need to for the first 5 minutes.',
+          'Check your breathing: if you cannot speak a full sentence, slow down.',
+          'Walk up steep hills if your heart rate spikes—that still counts!'
+        ],
+        avoid: 'Running too fast on easy days. Most runners go 20–30 sec/km too fast, which just makes them tired without making them faster.',
         svgType: 'easy',
         workouts: [
-          { title: '35-Min Base Run', detail: '35 min steady in Zone 2. Walk steep hills if HR drifts above 75%.' },
-          { title: '45-Min + Strides', detail: '40 min Zone 2 + 4 × 20s relaxed strides with 40s walk.' },
-          { title: '25-Min Shakeout', detail: 'Light Zone 1–2 recovery jog the day after intervals.' }
+          { title: '40-Min Base Run', detail: '40 min at a relaxed, chatty pace. Zero pressure on speed.' },
+          { title: '45-Min + 4 Strides', detail: '40 min easy, then 4 × 20s smooth fast-ish bursts with 40s walk.' },
+          { title: '30-Min Shakeout', detail: 'Gentle recovery jog the day after a hard workout.' }
         ],
         signatureLaps: [
           { label: 'Km 1–2 Warmup', km: 2, paceKm: zones[0].lowKm },
-          { label: 'Km 3–5 Steady Zone 2', km: 3, paceKm: (zones[1].lowKm + zones[1].highKm) / 2 },
+          { label: 'Km 3–5 Steady Easy', km: 3, paceKm: (zones[1].lowKm + zones[1].highKm) / 2 },
           { label: 'Final Km Relaxed', km: 1, paceKm: zones[1].highKm }
         ]
       },
       tempo: {
         slug: 'tempo',
         name: 'Tempo / Threshold',
-        tagline: 'Comfortably hard pace anchored to your 10K fitness',
+        tagline: 'Steady "comfortably hard" running so you don’t fade late in a race.',
         paceLowKm: zones[3].lowKm,
         paceHighKm: zones[3].highKm,
         hr: '83–90% Max HR',
-        science: 'Jack Daniels Threshold (T) pace sits right around your 1-hour race effort. Training here teaches your muscles to clear lactate faster so your 5K, 10K, and Half Marathon paces feel sustainable longer.',
+        talkTest: 'Short phrases only — you can say 3–4 words, not a full story.',
+        rpe: '5–6 / 10 (Hard, but in control)',
+        science: 'Tempo is your "I can hold this for an hour if I really had to" pace. It trains your legs to handle burning and fatigue so your 5K or 10K pace feels much easier.',
+        howTo: [
+          'Always jog easy for 10 minutes first to warm up your legs.',
+          'Lock into a steady, strong rhythm—not an all-out sprint.',
+          'Finish with 5–10 minutes of slow jogging to cool down.'
+        ],
+        avoid: 'Turning a Tempo run into a race. If you are gasping and dying after 5 minutes, you started too fast.',
         svgType: 'tempo',
         workouts: [
-          { title: '20-Min Continuous Tempo', detail: '10 min Easy warmup, 20 min @ Threshold, 10 min Easy cooldown.' },
-          { title: 'Cruise Intervals (4 × 5m)', detail: '4 × 5 min @ Threshold with 1 min easy jog between.' },
-          { title: '2 × 2 km Threshold', detail: '2 km @ Threshold, 2 min rest, 2 km @ Threshold.' }
+          { title: '22-Min Tempo Run', detail: '10 min easy warmup, 22 min steady @ Tempo, 10 min cooldown.' },
+          { title: '3 × 6 Min Cruise', detail: '6 min @ Tempo, 90s easy jog, repeat 3 times.' },
+          { title: '2 × 2 km Threshold', detail: '2 km @ Tempo, 2 min rest, 2 km @ Tempo.' }
         ],
         signatureLaps: [
           { label: 'Warmup', km: 1.5, paceKm: zones[1].lowKm },
-          { label: 'Threshold Block 1', km: 2.0, paceKm: (zones[3].lowKm + zones[3].highKm) / 2 },
-          { label: '1-Min Float', km: 0.2, paceKm: zones[0].lowKm },
-          { label: 'Threshold Block 2', km: 2.0, paceKm: (zones[3].lowKm + zones[3].highKm) / 2 },
+          { label: 'Tempo Block 1', km: 2.0, paceKm: (zones[3].lowKm + zones[3].highKm) / 2 },
+          { label: '1-Min Easy Jog', km: 0.2, paceKm: zones[0].lowKm },
+          { label: 'Tempo Block 2', km: 2.0, paceKm: (zones[3].lowKm + zones[3].highKm) / 2 },
           { label: 'Cooldown', km: 1.0, paceKm: zones[0].lowKm }
         ]
       },
       intervals: {
         slug: 'intervals',
-        name: 'Intervals (VO2max)',
-        tagline: 'High-impact speed repeats anchored to your 5K & Mile',
+        name: 'Intervals (Speed)',
+        tagline: 'Short bursts of fast running with rest breaks in between to boost top speed.',
         paceLowKm: base5kPaceKm - 10,
         paceHighKm: base5kPaceKm,
         hr: '92–100% Max HR',
-        science: 'Jack Daniels Interval (I) training targets 95–100% of VO2max using 3–5 minute repeats with equal or slightly shorter jog recoveries. This maximizes oxygen uptake and 5K race speed.',
+        talkTest: '1–2 words max — you’re focused on breathing and counting seconds.',
+        rpe: '8–9 / 10 (Tough, fast repeats)',
+        science: 'Instead of running fast nonstop, Intervals break hard running into bite-sized pieces (like 400m or 800m) with rest breaks. That lets you spend more total time running fast and builds your top-end engine.',
+        howTo: [
+          'Warm up with 10 minutes of easy jogging so your muscles are ready.',
+          'Run the fast rep at your target pace—aim for the same speed on rep #1 and the last rep.',
+          'Walk or jog super slowly during the rest break so you catch your breath.'
+        ],
+        avoid: 'Sprinting the first rep like a maniac and crashing on the rest. Even splits beat heroic starts.',
         svgType: 'intervals',
         workouts: [
-          { title: '5 × 800m Classic', detail: '5 × 800m @ Interval pace with 90s–2m easy jog recovery.' },
-          { title: '4 × 1000m 5K Builder', detail: '4 × 1000m @ 5K–Interval pace with 400m jog recovery.' },
-          { title: '8 × 400m Speed', detail: '8 × 400m @ Mile–5K pace with 200m walk/jog.' }
+          { title: '6 × 800m Classic', detail: '6 × 800m fast with 90s–2m easy jog/walk between each.' },
+          { title: '5 × 1 km Builder', detail: '5 × 1 km @ 5K pace with 2 min easy jog recovery.' },
+          { title: '8 × 400m Sharpener', detail: '8 × 400m fast with 90s walk/jog recovery.' }
         ],
         signatureLaps: [
           { label: 'Warmup', km: 1.5, paceKm: zones[1].lowKm },
@@ -205,17 +229,25 @@
       },
       fartlek: {
         slug: 'fartlek',
-        name: 'Fartlek',
-        tagline: 'Playful surge-and-float intervals without track pressure',
+        name: 'Fartlek (Speed Play)',
+        tagline: 'Fun, flexible fast-and-slow running without worrying about a track.',
         paceLowKm: base5kPaceKm - 6,
         paceHighKm: zones[3].highKm,
         hr: '80–93% Max HR',
-        science: 'Swedish for "speed play", Fartlek alternates fast surges with aerobic floats. It trains your body to clear lactate while still moving and builds mental resilience for mid-race surges.',
+        talkTest: '1–2 words during surges, full sentences during the easy floats.',
+        rpe: '7–8 / 10 on surges, 3 / 10 on floats',
+        science: 'Fartlek means "speed play" in Swedish. You run fast for a bit (like 1 minute or to the next streetlamp), then jog easy—no stopping, no track needed. It’s the most fun way to build speed.',
+        howTo: [
+          'Warm up 10 minutes easy.',
+          'Pick a time (e.g. 1 minute fast, 1 minute easy) or a landmark (fast to that tree, easy to the corner).',
+          'Keep jogging during the "easy" parts—don’t come to a dead stop.'
+        ],
+        avoid: 'Checking your watch every 5 seconds. Fartlek is meant to be run by feel!',
         svgType: 'fartlek',
         workouts: [
-          { title: '8 × (1m On / 1m Float)', detail: '1 min fast surge + 1 min easy float, repeated 8 times.' },
-          { title: 'Pyramid Fartlek', detail: '1-2-3-2-1 min hard surges with equal easy jogging.' },
-          { title: 'Mona Fartlek', detail: '2×90s, 4×60s, 4×30s, 4×15s hard with equal floats.' }
+          { title: '10 × (1m On / 1m Float)', detail: '1 min fast + 1 min easy jog, repeated 10 times.' },
+          { title: 'Pyramid Speed Play', detail: '1-2-3-2-1 min fast with equal easy jogging in between.' },
+          { title: 'Landmark Game', detail: 'Run fast between every 2nd streetlamp for 20 minutes.' }
         ],
         signatureLaps: [
           { label: 'Warmup', km: 1.5, paceKm: zones[1].lowKm },
@@ -227,35 +259,51 @@
       'long-run': {
         slug: 'long-run',
         name: 'Long Run',
-        tagline: 'Endurance durability anchored to Zone 2 & Half pace',
+        tagline: 'Your longest, slowest run of the week to build real endurance.',
         paceLowKm: zones[1].lowKm - 5,
         paceHighKm: zones[1].highKm,
         hr: '70–78% Max HR',
-        science: 'A weekly 50–95 minute aerobic long run strengthens slow-twitch muscle fibers, tendons, and glycogen efficiency so your form holds in the final kilometers of a 5K, 10K, or Half Marathon.',
+        talkTest: 'Full sentences — keep it chill, especially in the first half.',
+        rpe: '3–4 / 10 (Steady & patient)',
+        science: 'Once a week, you go a little longer than usual at an easy pace. This toughens your legs, feet, and mind so a 5K, 10K, or Half Marathon feels much shorter on race day.',
+        howTo: [
+          'Start very easy—the first half should feel almost too slow.',
+          'Bring water if you’re running longer than 60 minutes.',
+          'Only pick up the pace in the final 10–15 minutes if you feel great.'
+        ],
+        avoid: 'Racing your long run. The goal is time on your feet, not setting a speed record.',
         svgType: 'long',
         workouts: [
-          { title: '55-Min Steady Long', detail: 'Keep the entire run conversational in Zone 2.' },
-          { title: '12 km Progressive', detail: '9 km @ Easy Zone 2, finish final 3 km @ Half/Tempo.' },
-          { title: '75-Min Half Builder', detail: 'Steady Zone 2 with 2 × 10 min @ Half Marathon pace.' }
+          { title: '60-Min Steady Long', detail: '1 hour at a relaxed, conversational pace.' },
+          { title: '12 km Progressive', detail: '9 km easy, finish the last 3 km a bit quicker.' },
+          { title: '80-Min Half Builder', detail: 'Steady easy run with the final 15 min at Half pace.' }
         ],
         signatureLaps: [
           { label: 'Km 1–4 Easy Start', km: 4.0, paceKm: zones[1].highKm },
-          { label: 'Km 5–8 Steady Zone 2', km: 4.0, paceKm: zones[1].lowKm },
-          { label: 'Km 9–10 Fast Finish', km: 2.0, paceKm: zones[2].lowKm }
+          { label: 'Km 5–8 Steady Easy', km: 4.0, paceKm: zones[1].lowKm },
+          { label: 'Km 9–10 Strong Finish', km: 2.0, paceKm: zones[2].lowKm }
         ]
       },
       'race-pace': {
         slug: 'race-pace',
         name: 'Race Pace',
-        tagline: 'Dialed-in splits for your 1 Mile, 5K, 10K & Half goals',
+        tagline: 'Practicing the exact speed you want to run on race day.',
         paceLowKm: base5kPaceKm - 2,
         paceHighKm: base5kPaceKm + 2,
         hr: '90–96% Max HR',
-        science: 'Practicing exact goal race pace locks in neuromuscular cadence and prevents going out too fast in the first kilometer—the #1 cause of late-race fade.',
+        talkTest: '1–2 words — focused, rhythmic breathing.',
+        rpe: '8 / 10 (Locked in)',
+        science: 'Your brain and legs need to know what your goal pace actually feels like. Practicing short chunks at race pace stops you from going out way too fast in kilometer 1 and blowing up later.',
+        howTo: [
+          'Warm up 10 minutes easy first.',
+          'Run 1 km or 1 mile chunks right at your goal race pace.',
+          'Focus on relaxed shoulders, smooth arms, and steady breathing.'
+        ],
+        avoid: 'Going faster than goal pace in training—train your body to hit the exact target.',
         svgType: 'race',
         workouts: [
-          { title: '3 × 1 km @ 5K Pace', detail: '3 × 1 km locked on 5K pace with 2 min easy jog.' },
-          { title: 'Half Pace Cruise', detail: '3 × 2 km @ Half Marathon pace with 90s easy jog.' },
+          { title: '4 × 1 km @ 5K Pace', detail: '4 × 1 km right on goal 5K pace with 2 min easy jog.' },
+          { title: '3 × 2 km @ Half Pace', detail: '3 × 2 km at Half Marathon pace with 90s easy jog.' },
           { title: 'Race-Week Sharpener', detail: '3 × 400m @ 5K pace with 90s rest, 3 days before race.' }
         ],
         signatureLaps: [

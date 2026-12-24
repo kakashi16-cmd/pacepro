@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1117" />
+  <title>PacePro — Tempo / Threshold Guide</title>
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body data-method="tempo">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="pill-btn" href="../../">← Back to PacePro Home</a>
+      <div class="unit-toggle" role="group" aria-label="Pace unit">
+        <button type="button" class="unit-btn active" data-unit="km">min/km</button>
+        <button type="button" class="unit-btn" data-unit="mi">min/mi</button>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="method-hero">
+        <div>
+          <span class="welcome-eyebrow">Personalized Training Method</span>
+          <h1 class="welcome-title" id="methodTitle">Tempo / Threshold</h1>
+          <p class="welcome-desc" id="methodTagline"></p>
+          <div style="margin-top: 16px;">
+            <div class="stat-k">Your Target Pace</div>
+            <div class="stat-v mono" id="methodPaceRange" style="font-size: 28px; color: var(--accent);"></div>
+            <div class="stat-s" id="methodHr"></div>
+          </div>
+        </div>
+        <div id="methodSvg"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Why It Works</h2>
+      <p class="section-sub" id="methodScience" style="font-size: 14px; margin-top: 8px;"></p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Recommended Sessions</h2>
+          <p class="section-sub">Tailored to your 1 Mile, 5K &amp; 10K fitness</p>
+        </div>
+      </div>
+      <div class="workout-cards" id="workoutsGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Signature Workout Splits</h2>
+          <p class="section-sub">Lap-by-lap targets at your personal pace</p>
+        </div>
+      </div>
+      <div class="split-table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Segment</th><th>Distance</th><th>Target Pace</th><th>Lap Split</th><th>Elapsed</th></tr>
+          </thead>
+          <tbody id="splitsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="../../assets/app.js"></script>
+  <script src="../../assets/method-page.js"></script>
+</body>
+</html>

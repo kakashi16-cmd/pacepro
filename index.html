@@ -3,1402 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
-  <title>PacePro — 5K Training Guide &amp; Pace Panel</title>
-  <style>
-    :root {
-      --bg: #0b0f14;
-      --bg-elev: #121821;
-      --bg-card: #161e29;
-      --bg-input: #0e141c;
-      --border: #253142;
-      --border-focus: #38bdf8;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.14);
-      --violet: #a78bfa;
-      --violet-soft: rgba(167, 139, 250, 0.14);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    body {
-      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 4px 2px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #34d399);
-      color: #061018;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.03em;
-      flex-shrink: 0;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .unit-toggle {
-      display: inline-flex;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .unit-btn {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-height: 36px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .unit-btn.active {
-      background: var(--accent);
-      color: #061018;
-    }
-
-    .ghost-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-height: 42px;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .ghost-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    /* Cards & Grid */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .baseline-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 780px) {
-      .baseline-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .input-panel {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-      min-width: 82px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    input[type="number"],
-    input[type="text"],
-    select {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 16px; /* Prevents iOS Safari auto-zoom */
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--border-focus);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .presets {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .preset-chip {
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      min-height: 34px;
-    }
-
-    .preset-chip:hover, .preset-chip.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .pace-hero {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 10px;
-    }
-
-    .pace-hero-val {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .pace-hero-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: right;
-    }
-
-    /* Equivalent Race Strip */
-    .equiv-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .equiv-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .equiv-item {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .equiv-dist {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .equiv-time {
-      font-size: 16px;
-      font-weight: 750;
-      margin-top: 2px;
-    }
-
-    .equiv-pace {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 1px;
-    }
-
-    /* Training Mode Tabs */
-    .tabs-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-    .tabs-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .mode-tab {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 650;
-      padding: 10px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      min-height: 42px;
-      transition: all 0.15s ease;
-    }
-
-    .mode-tab.active {
-      background: var(--text);
-      color: #090d12;
-      border-color: var(--text);
-    }
-
-    .mode-panel {
-      margin-top: 12px;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    @media (max-width: 720px) {
-      .mode-panel {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .zone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .zone-easy { background: var(--green-soft); color: var(--green); }
-    .zone-tempo { background: var(--amber-soft); color: var(--amber); }
-    .zone-interval { background: var(--rose-soft); color: var(--rose); }
-    .zone-fartlek { background: var(--violet-soft); color: var(--violet); }
-    .zone-long { background: var(--accent-soft); color: var(--accent); }
-    .zone-race { background: rgba(248, 250, 252, 0.14); color: #f8fafc; }
-
-    .mode-pace-range {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 4px 0;
-    }
-
-    .mode-desc {
-      margin: 6px 0 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .session-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .session-box h3 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .session-box p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .primary-btn {
-      border: 0;
-      background: var(--accent);
-      color: #061018;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 750;
-      padding: 11px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: opacity 0.15s ease;
-    }
-
-    .primary-btn:hover {
-      opacity: 0.92;
-    }
-
-    /* Workout Builder */
-    .builder-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .step-row {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1.1fr 1.1fr 0.9fr 0.9fr 0.7fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    @media (max-width: 820px) {
-      .step-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .step-row .step-remove-wrap {
-        grid-column: span 2;
-        display: flex;
-        justify-content: flex-end;
-      }
-    }
-
-    .icon-btn {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--rose);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--rose);
-      background: var(--rose-soft);
-    }
-
-    .summary-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .summary-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .stat-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 18px;
-      font-weight: 800;
-      margin-top: 3px;
-    }
-
-    /* Splits Table */
-    .table-wrap {
-      margin-top: 14px;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 520px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--bg-elev);
-      color: var(--text-muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    tbody tr:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .lap-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+  <meta name="theme-color" content="#0b1117" />
+  <title>PacePro — Your Personal Running Zones &amp; Training Plans</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- Top Bar -->
+  <div class="wrap">
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">P5</div>
+        <div class="brand-mark">PP</div>
         <div>
-          <h1>PacePro</h1>
-          <p>5K Training Guide, Zone Paces &amp; Lap Split Builder</p>
+          <h1 class="brand-name">PacePro</h1>
+          <p class="brand-sub">Personal Running Zones &amp; 80/20 Training Plans</p>
         </div>
       </div>
 
-      <div class="topbar-controls">
+      <div class="nav-actions">
         <div class="unit-toggle" role="group" aria-label="Pace unit">
           <button type="button" class="unit-btn active" data-unit="km">min/km</button>
           <button type="button" class="unit-btn" data-unit="mi">min/mi</button>
         </div>
-        <button type="button" class="ghost-btn" id="resetBaselineBtn">Reset 24:30 5K</button>
+        <button type="button" class="pill-btn hidden" id="editTimesBtn">✎ Edit My Times</button>
       </div>
     </header>
 
-    <!-- Baseline Calculator -->
-    <section class="card" aria-labelledby="baselineHeading">
-      <div class="card-header">
+    <!-- Step 1: Friendly Onboarding -->
+    <section class="welcome-card" id="onboardingSection">
+      <div class="welcome-hero">
         <div>
-          <h2 class="card-title" id="baselineHeading">Baseline Fitness &amp; Pace Calculator</h2>
-          <div class="card-sub">Edit race distance/time or enter a direct pace — both stay synced</div>
+          <span class="welcome-eyebrow">Welcome, Runner</span>
+          <h2 class="welcome-title">Let’s find your personal training zones.</h2>
+          <p class="welcome-desc">
+            Enter your recent <strong>1 Mile</strong>, <strong>5K</strong>, and <strong>10K</strong> times below.
+            Don’t have all three? Enter at least one—we’ll estimate the rest using Jack Daniels’ VDOT &amp; 80/20 polarized science.
+          </p>
+        </div>
+        <div aria-hidden="true">
+          <!-- Friendly Track & Pace SVG Graphic -->
+          <svg viewBox="0 0 260 140" width="100%" height="140">
+            <rect x="10" y="20" width="240" height="100" rx="50" fill="none" stroke="#243344" stroke-width="14"/>
+            <rect x="10" y="20" width="240" height="100" rx="50" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 8"/>
+            <circle cx="62" cy="20" r="7" fill="#34d399"/>
+            <circle cx="196" cy="120" r="7" fill="#fb923c"/>
+            <text x="130" y="66" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="800" font-family="system-ui">1 Mi · 5K · 10K</text>
+            <text x="130" y="86" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">80/20 Polarized Zones</text>
+          </svg>
         </div>
       </div>
 
-      <div class="baseline-grid">
-        <!-- Race Distance + Time -->
-        <div class="input-panel">
-          <span class="panel-label">1. Race Distance &amp; Finish Time</span>
-          <div class="row">
-            <div class="field" style="flex: 1.4;">
-              <label for="raceDistanceSelect">Distance</label>
-              <select id="raceDistanceSelect">
-                <option value="5">5K (5.0 km)</option>
-                <option value="10">10K (10.0 km)</option>
-                <option value="21.0975">Half Marathon (21.1 km)</option>
-                <option value="42.195">Marathon (42.2 km)</option>
-                <option value="custom">Custom Distance</option>
-              </select>
-            </div>
-            <div class="field" id="customDistWrap" style="display: none;">
-              <label for="customDistInput">Km</label>
-              <input type="number" id="customDistInput" min="0.4" max="200" step="0.1" value="5" class="mono" />
-            </div>
-            <div class="field">
-              <label for="timeHours">Hr</label>
-              <input type="number" id="timeHours" min="0" max="12" value="0" class="mono" />
-            </div>
-            <div class="field">
-              <label for="timeMinutes">Min</label>
-              <input type="number" id="timeMinutes" min="0" max="59" value="24" class="mono" />
-            </div>
-            <div class="field">
-              <label for="timeSeconds">Sec</label>
-              <input type="number" id="timeSeconds" min="0" max="59" value="30" class="mono" />
-            </div>
+      <form id="timesForm" novalidate>
+        <div class="time-inputs-grid">
+          <div class="time-box">
+            <label for="mileInput">1 Mile Time <span class="hint">Speed anchor</span></label>
+            <input type="text" id="mileInput" placeholder="7:25" inputmode="numeric" />
+            <span class="sub">Format: MM:SS (e.g. 7:25)</span>
           </div>
-
-          <div class="presets" aria-label="5K presets">
-            <button type="button" class="preset-chip" data-5k="1200">5K 20:00</button>
-            <button type="button" class="preset-chip" data-5k="1350">5K 22:30</button>
-            <button type="button" class="preset-chip active" data-5k="1470">5K 24:30</button>
-            <button type="button" class="preset-chip" data-5k="1620">5K 27:00</button>
-            <button type="button" class="preset-chip" data-5k="1800">5K 30:00</button>
+          <div class="time-box">
+            <label for="fiveKInput">5K Time <span class="hint">VO2max anchor</span></label>
+            <input type="text" id="fiveKInput" placeholder="24:30" inputmode="numeric" />
+            <span class="sub">Format: MM:SS (e.g. 24:30)</span>
+          </div>
+          <div class="time-box">
+            <label for="tenKInput">10K Time <span class="hint">Threshold anchor</span></label>
+            <input type="text" id="tenKInput" placeholder="51:00" inputmode="numeric" />
+            <span class="sub">Format: MM:SS or H:MM:SS</span>
           </div>
         </div>
 
-        <!-- Direct Pace Input -->
-        <div class="input-panel">
-          <span class="panel-label">2. Direct Pace (<span class="unit-label">min/km</span>)</span>
-          <div class="row">
-            <div class="field">
-              <label for="paceMin">Pace Min</label>
-              <input type="number" id="paceMin" min="2" max="20" value="4" class="mono" />
-            </div>
-            <div class="field">
-              <label for="paceSec">Pace Sec</label>
-              <input type="number" id="paceSec" min="0" max="59" value="54" class="mono" />
-            </div>
-          </div>
-
-          <div class="pace-hero">
-            <div>
-              <div class="panel-label" style="color: var(--accent);">5K Benchmark Pace</div>
-              <div class="pace-hero-val mono" id="heroPaceDisplay">4:54 /km</div>
-            </div>
-            <div class="pace-hero-sub mono" id="heroSpeedDisplay">
-              12.24 km/h<br />7.61 mph
-            </div>
-          </div>
+        <div class="welcome-actions" style="margin-top: 18px;">
+          <button type="submit" class="primary-btn">Build My Zones &amp; Plans →</button>
+          <button type="button" class="link-btn" id="demoTimesBtn">Use example (7:25 / 24:30 / 51:00)</button>
         </div>
-      </div>
-
-      <!-- Equivalent Race Times -->
-      <div class="equiv-strip" id="equivStrip"></div>
+      </form>
     </section>
 
-    <!-- 6 Training Mode Tabs -->
-    <section class="card" aria-labelledby="modesHeading">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title" id="modesHeading">Training Modes &amp; Target Paces</h2>
-          <div class="card-sub">Calculated from your 5K benchmark pace</div>
+    <!-- Step 2: Clean Personalized Dashboard -->
+    <main id="dashboardSection" class="hidden" style="display: flex; flex-direction: column; gap: 24px;">
+      <!-- Profile Summary -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Your Fitness Snapshot</h2>
+            <p class="section-sub" id="tendencyText">Profile: Balanced</p>
+          </div>
         </div>
-      </div>
+        <div class="profile-banner" id="profileBanner"></div>
+      </section>
 
-      <div class="tabs-scroll" role="tablist" aria-label="Training modes" id="modeTabs"></div>
-      <div class="mode-panel" id="modePanel" role="tabpanel"></div>
-    </section>
-
-    <!-- Interactive Workout Builder & Lap Splits -->
-    <section class="card" aria-labelledby="builderHeading">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title" id="builderHeading">Interactive Workout Builder &amp; Lap Splits</h2>
-          <div class="card-sub">Build intervals, tempos, or long runs with lap-by-lap split targets</div>
+      <!-- 5 Training Zones -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Your 5 Training Zones</h2>
+            <p class="section-sub">Grounded in Jack Daniels VDOT paces &amp; 80/20 Polarized Heart Rate zones</p>
+          </div>
         </div>
-        <div class="builder-actions">
-          <button type="button" class="ghost-btn" id="addStepBtn">+ Add Block</button>
-          <button type="button" class="ghost-btn" id="copySplitsBtn">Copy Splits</button>
+
+        <div class="polarized-bar" aria-label="80/20 polarized distribution">
+          <div style="width: 80%; background: linear-gradient(90deg, var(--z1), var(--z2));" title="80% Low Intensity (Z1-Z2)"></div>
+          <div style="width: 5%; background: var(--z3);" title="Minimal Gray Zone (Z3)"></div>
+          <div style="width: 15%; background: linear-gradient(90deg, var(--z4), var(--z5));" title="20% High Intensity (Z4-Z5)"></div>
         </div>
-      </div>
+        <div class="polarized-legend">
+          <span><span class="dot" style="background: var(--z2);"></span><strong>80% Easy (Zone 1–2)</strong> — Aerobic base</span>
+          <span><span class="dot" style="background: var(--z3);"></span><strong>Minimal Gray Zone (Zone 3)</strong></span>
+          <span><span class="dot" style="background: var(--z5);"></span><strong>20% Hard (Zone 4–5)</strong> — Threshold &amp; VO2max</span>
+        </div>
 
-      <div class="step-list" id="stepList"></div>
+        <div class="zones-grid" id="zonesGrid"></div>
+      </section>
 
-      <div class="summary-bar" id="workoutSummary"></div>
+      <!-- Suggested Training Plans -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Suggested 4-Week Training Plans</h2>
+            <p class="section-sub">Pick a goal—every workout uses your personal paces</p>
+          </div>
+        </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Segment</th>
-              <th>Zone</th>
-              <th>Distance</th>
-              <th>Target Pace</th>
-              <th>Lap Split</th>
-              <th>Elapsed</th>
-            </tr>
-          </thead>
-          <tbody id="splitsBody"></tbody>
-        </table>
-      </div>
-    </section>
+        <div class="plan-tabs" role="tablist" id="planTabs">
+          <button type="button" class="plan-tab active" data-plan="5k">5K Polarized (80/20)</button>
+          <button type="button" class="plan-tab" data-plan="10k">10K Endurance</button>
+          <button type="button" class="plan-tab" data-plan="mile">1-Mile Speed</button>
+        </div>
+
+        <div class="weeks-grid" id="weeksGrid"></div>
+      </section>
+
+      <!-- Training Method Subfolders -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Training Method Guides</h2>
+            <p class="section-sub">Dedicated subfolder pages tailored to your exact paces &amp; splits</p>
+          </div>
+        </div>
+
+        <div class="methods-grid" id="methodsGrid"></div>
+      </section>
+    </main>
+
+    <p class="footer-note">PacePro · Saved locally in your browser · Zero tracking</p>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+  <script src="./assets/app.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = 'pacepro_v1';
-      const KM_PER_MI = 1.609344;
-      const DEFAULT_5K_SEC = 24 * 60 + 30; // 1470s -> 4:54/km
+      const P = window.PacePro;
+      let state = P.loadState();
 
-      const MODES = [
-        {
-          id: 'easy',
-          name: 'Easy / Zone 2',
-          pillClass: 'zone-easy',
-          hr: '65–75% Max HR · Conversational',
-          offsetLowKm: 55,
-          offsetHighKm: 80,
-          desc: 'Builds aerobic base, capillarization, and mitochondrial density without accumulating fatigue.',
-          sessionTitle: 'Aerobic Base 40 min',
-          sessionDesc: '40 min steady Easy run + 4 × 20s relaxed strides.',
-          presetSteps: [
-            { label: 'Easy Aerobic Run', zone: 'easy', measure: 'time', value: 2400, unit: 'sec', repeats: 1 }
-          ]
-        },
-        {
-          id: 'tempo',
-          name: 'Tempo / Threshold',
-          pillClass: 'zone-tempo',
-          hr: '83–88% Max HR · Comfortably Hard',
-          offsetLowKm: 15,
-          offsetHighKm: 25,
-          desc: 'Raises lactate threshold so you can sustain faster 5K speeds before acid buildup.',
-          sessionTitle: '20 min Lactate Threshold',
-          sessionDesc: '1.5 km warmup, 20 min @ Tempo, 1 km cooldown.',
-          presetSteps: [
-            { label: 'Warmup', zone: 'easy', measure: 'dist', value: 1.5, unit: 'km', repeats: 1 },
-            { label: 'Tempo Block', zone: 'tempo', measure: 'time', value: 1200, unit: 'sec', repeats: 1 },
-            { label: 'Cooldown', zone: 'easy', measure: 'dist', value: 1.0, unit: 'km', repeats: 1 }
-          ]
-        },
-        {
-          id: 'interval',
-          name: 'Intervals',
-          pillClass: 'zone-interval',
-          hr: '92–98% Max HR · VO2max',
-          offsetLowKm: -18,
-          offsetHighKm: -8,
-          desc: 'Sharpens VO2max, running economy, and top-end aerobic power for 5K speed.',
-          sessionTitle: '5 × 1000m Repeats',
-          sessionDesc: '1.5 km warmup, 5 × (1000m @ Interval + 400m jog), 1 km cooldown.',
-          presetSteps: [
-            { label: 'Warmup', zone: 'easy', measure: 'dist', value: 1.5, unit: 'km', repeats: 1 },
-            { label: '1000m Rep', zone: 'interval', measure: 'dist', value: 1.0, unit: 'km', repeats: 5, recDist: 0.4, recZone: 'easy' },
-            { label: 'Cooldown', zone: 'easy', measure: 'dist', value: 1.0, unit: 'km', repeats: 1 }
-          ]
-        },
-        {
-          id: 'fartlek',
-          name: 'Fartlek',
-          pillClass: 'zone-fartlek',
-          hr: '80–93% Max HR · Surge & Float',
-          offsetLowKm: -12,
-          offsetHighKm: 5,
-          desc: 'Unstructured or timed speed play that trains pace changes and mental grit mid-race.',
-          sessionTitle: '8 × (1 min On / 1 min Float)',
-          sessionDesc: '1.5 km warmup, 8 × (1 min fast + 1 min float), 1 km cooldown.',
-          presetSteps: [
-            { label: 'Warmup', zone: 'easy', measure: 'dist', value: 1.5, unit: 'km', repeats: 1 },
-            { label: '1m Surge', zone: 'fartlek', measure: 'time', value: 60, unit: 'sec', repeats: 8, recTime: 60, recZone: 'easy' },
-            { label: 'Cooldown', zone: 'easy', measure: 'dist', value: 1.0, unit: 'km', repeats: 1 }
-          ]
-        },
-        {
-          id: 'long',
-          name: 'Long Run',
-          pillClass: 'zone-long',
-          hr: '70–78% Max HR · Endurance',
-          offsetLowKm: 45,
-          offsetHighKm: 70,
-          desc: 'Strengthens slow-twitch fibers and durability so your final 5K kilometer holds form.',
-          sessionTitle: '10 km Progressive Long Run',
-          sessionDesc: '8 km steady Long Run + 2 km closing at Tempo.',
-          presetSteps: [
-            { label: 'Steady Endurance', zone: 'long', measure: 'dist', value: 8.0, unit: 'km', repeats: 1 },
-            { label: 'Fast Finish', zone: 'tempo', measure: 'dist', value: 2.0, unit: 'km', repeats: 1 }
-          ]
-        },
-        {
-          id: 'race',
-          name: 'Race Pace',
-          pillClass: 'zone-race',
-          hr: '90–96% Max HR · 5K Goal',
-          offsetLowKm: -2,
-          offsetHighKm: 2,
-          desc: 'Locks in neuromuscular rhythm and even-split pacing for race day.',
-          sessionTitle: '5K Even-Split Race Plan',
-          sessionDesc: '5 × 1 km splits locked right on your goal 5K pace.',
-          presetSteps: [
-            { label: '5K Split', zone: 'race', measure: 'dist', value: 1.0, unit: 'km', repeats: 5 }
-          ]
-        }
-      ];
+      const onboarding = document.getElementById('onboardingSection');
+      const dashboard = document.getElementById('dashboardSection');
+      const editBtn = document.getElementById('editTimesBtn');
+      const mileInput = document.getElementById('mileInput');
+      const fiveKInput = document.getElementById('fiveKInput');
+      const tenKInput = document.getElementById('tenKInput');
 
-      const DEFAULT_STATE = {
-        unit: 'km',
-        distanceSelect: '5',
-        customDistanceKm: 5,
-        totalSeconds: DEFAULT_5K_SEC,
-        activeMode: 'easy',
-        steps: [
-          { id: 1, label: 'Warmup', zone: 'easy', measure: 'dist', value: 1.5, repeats: 1 },
-          { id: 2, label: '1000m Rep', zone: 'interval', measure: 'dist', value: 1.0, repeats: 4 },
-          { id: 3, label: 'Recovery Jog', zone: 'easy', measure: 'dist', value: 0.4, repeats: 4 },
-          { id: 4, label: 'Cooldown', zone: 'easy', measure: 'dist', value: 1.0, repeats: 1 }
-        ]
-      };
-
-      let state = loadState();
-      let nextId = Math.max(10, ...state.steps.map(s => s.id || 0)) + 1;
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return {
-            ...structuredClone(DEFAULT_STATE),
-            ...parsed,
-            steps: Array.isArray(parsed.steps) && parsed.steps.length ? parsed.steps : structuredClone(DEFAULT_STATE.steps)
-          };
-        } catch {
-          return structuredClone(DEFAULT_STATE);
-        }
+      function populateInputs() {
+        mileInput.value = state.mileSec ? P.formatHMS(state.mileSec) : '';
+        fiveKInput.value = state.fiveKSec ? P.formatHMS(state.fiveKSec) : '';
+        tenKInput.value = state.tenKSec ? P.formatHMS(state.tenKSec) : '';
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // Ignore storage quota errors
-        }
-      }
-
-      // Helpers
-      function getSelectedDistanceKm() {
-        if (state.distanceSelect === 'custom') {
-          return Math.max(0.4, Number(state.customDistanceKm) || 5);
-        }
-        return Number(state.distanceSelect) || 5;
-      }
-
-      function getCurrentPaceSecPerKm() {
-        const dist = getSelectedDistanceKm();
-        return Math.max(90, state.totalSeconds / dist);
-      }
-
-      function getEquivalent5kPaceSecPerKm() {
-        const dist = getSelectedDistanceKm();
-        if (Math.abs(dist - 5) < 0.01) return getCurrentPaceSecPerKm();
-        const eq5kTime = state.totalSeconds * Math.pow(5 / dist, 1.06);
-        return eq5kTime / 5;
-      }
-
-      function formatHMS(totalSec) {
-        const s = Math.max(0, Math.round(totalSec));
-        const h = Math.floor(s / 3600);
-        const m = Math.floor((s % 3600) / 60);
-        const sec = s % 60;
-        if (h > 0) {
-          return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-        }
-        return `${m}:${String(sec).padStart(2, '0')}`;
-      }
-
-      function formatPace(secPerKm, unit = state.unit) {
-        const sec = unit === 'mi' ? secPerKm * KM_PER_MI : secPerKm;
-        const rounded = Math.round(sec);
-        const m = Math.floor(rounded / 60);
-        const s = rounded % 60;
-        return `${m}:${String(s).padStart(2, '0')}`;
-      }
-
-      function getModePaceSecPerKm(modeId) {
-        const base5k = getEquivalent5kPaceSecPerKm();
-        const mode = MODES.find(m => m.id === modeId) || MODES[0];
-        const midOffset = (mode.offsetLowKm + mode.offsetHighKm) / 2;
-        return Math.max(90, base5k + midOffset);
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-      }
-
-      // DOM refs
-      const raceDistanceSelect = document.getElementById('raceDistanceSelect');
-      const customDistWrap = document.getElementById('customDistWrap');
-      const customDistInput = document.getElementById('customDistInput');
-      const timeHours = document.getElementById('timeHours');
-      const timeMinutes = document.getElementById('timeMinutes');
-      const timeSeconds = document.getElementById('timeSeconds');
-      const paceMin = document.getElementById('paceMin');
-      const paceSec = document.getElementById('paceSec');
-
-      function syncInputsFromState() {
+      function renderUnits() {
         document.querySelectorAll('.unit-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.unit === state.unit);
         });
-        document.querySelectorAll('.unit-label').forEach(el => {
-          el.textContent = state.unit === 'mi' ? 'min/mi' : 'min/km';
-        });
-
-        raceDistanceSelect.value = state.distanceSelect;
-        customDistWrap.style.display = state.distanceSelect === 'custom' ? 'flex' : 'none';
-        customDistInput.value = state.customDistanceKm;
-
-        const total = Math.max(60, Math.round(state.totalSeconds));
-        timeHours.value = Math.floor(total / 3600);
-        timeMinutes.value = Math.floor((total % 3600) / 60);
-        timeSeconds.value = total % 60;
-
-        const paceKm = getCurrentPaceSecPerKm();
-        const displayPaceSec = Math.round(state.unit === 'mi' ? paceKm * KM_PER_MI : paceKm);
-        paceMin.value = Math.floor(displayPaceSec / 60);
-        paceSec.value = displayPaceSec % 60;
-
-        document.querySelectorAll('.preset-chip').forEach(chip => {
-          const is5k = state.distanceSelect === '5' && Math.abs(state.totalSeconds - Number(chip.dataset['5k'])) < 2;
-          chip.classList.toggle('active', is5k);
-        });
       }
 
-      function renderHeroAndEquiv() {
-        const eq5kPaceKm = getEquivalent5kPaceSecPerKm();
-        const unitSuffix = state.unit === 'mi' ? '/mi' : '/km';
-        document.getElementById('heroPaceDisplay').textContent = `${formatPace(eq5kPaceKm)} ${unitSuffix}`;
+      function renderDashboard() {
+        const prof = P.computeProfile(state);
+        const unitLabel = state.unit === 'mi' ? '/mi' : '/km';
 
-        const kmh = 3600 / eq5kPaceKm;
-        const mph = kmh / KM_PER_MI;
-        document.getElementById('heroSpeedDisplay').innerHTML = `${kmh.toFixed(2)} km/h<br />${mph.toFixed(2)} mph`;
+        document.getElementById('tendencyText').textContent = `Runner Profile: ${prof.tendency}`;
 
-        const distances = [
-          { label: state.unit === 'mi' ? '1 Mile' : '1K', km: state.unit === 'mi' ? KM_PER_MI : 1 },
-          { label: '5K', km: 5 },
-          { label: '10K', km: 10 },
-          { label: 'Half', km: 21.0975 },
-          { label: 'Marathon', km: 42.195 }
-        ];
-
-        const baseDist = getSelectedDistanceKm();
-        const equivStrip = document.getElementById('equivStrip');
-        equivStrip.innerHTML = distances.map(d => {
-          const predTime = state.totalSeconds * Math.pow(d.km / baseDist, 1.06);
-          const predPaceKm = predTime / d.km;
-          return `
-            <div class="equiv-item">
-              <div class="equiv-dist">${d.label}</div>
-              <div class="equiv-time mono">${formatHMS(predTime)}</div>
-              <div class="equiv-pace mono">${formatPace(predPaceKm)} ${unitSuffix}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function renderModes() {
-        const tabsEl = document.getElementById('modeTabs');
-        tabsEl.innerHTML = MODES.map(m => `
-          <button type="button" role="tab" aria-selected="${m.id === state.activeMode}" class="mode-tab ${m.id === state.activeMode ? 'active' : ''}" data-mode="${m.id}">
-            ${m.name}
-          </button>
-        `).join('');
-
-        const mode = MODES.find(m => m.id === state.activeMode) || MODES[0];
-        const base5k = getEquivalent5kPaceSecPerKm();
-        const lowKm = Math.max(90, base5k + mode.offsetLowKm);
-        const highKm = Math.max(90, base5k + mode.offsetHighKm);
-        const unitSuffix = state.unit === 'mi' ? '/mi' : '/km';
-
-        const panelEl = document.getElementById('modePanel');
-        panelEl.innerHTML = `
-          <div>
-            <span class="zone-pill ${mode.pillClass}">${mode.name} · ${mode.hr}</span>
-            <div class="mode-pace-range mono">${formatPace(lowKm)} – ${formatPace(highKm)} ${unitSuffix}</div>
-            <p class="mode-desc">${mode.desc}</p>
+        document.getElementById('profileBanner').innerHTML = `
+          <div class="stat-tile">
+            <div class="stat-k">1 Mile ${state.mileSec ? '' : '(Est.)'}</div>
+            <div class="stat-v mono">${P.formatHMS(prof.effectiveMile)}</div>
+            <div class="stat-s mono">${P.formatPace(prof.baseMilePaceKm, state.unit)} ${unitLabel}</div>
           </div>
-          <div class="session-box">
-            <h3>Recommended Session: ${mode.sessionTitle}</h3>
-            <p>${mode.sessionDesc}</p>
-            <button type="button" class="primary-btn" id="loadPresetBtn">Load into Workout Builder</button>
+          <div class="stat-tile">
+            <div class="stat-k">5K ${state.fiveKSec ? '' : '(Est.)'}</div>
+            <div class="stat-v mono">${P.formatHMS(prof.effective5k)}</div>
+            <div class="stat-s mono">${P.formatPace(prof.base5kPaceKm, state.unit)} ${unitLabel}</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">10K ${state.tenKSec ? '' : '(Est.)'}</div>
+            <div class="stat-v mono">${P.formatHMS(prof.effective10k)}</div>
+            <div class="stat-s mono">${P.formatPace(prof.base10kPaceKm, state.unit)} ${unitLabel}</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Easy Zone 2</div>
+            <div class="stat-v mono" style="color: var(--z2);">${P.formatPace(prof.zones[1].lowKm, state.unit)}</div>
+            <div class="stat-s">${prof.zones[1].hr}</div>
           </div>
         `;
 
-        document.getElementById('loadPresetBtn').addEventListener('click', () => {
-          const expanded = [];
-          mode.presetSteps.forEach(ps => {
-            if (ps.recDist || ps.recTime) {
-              expanded.push({
-                id: nextId++,
-                label: ps.label,
-                zone: ps.zone,
-                measure: ps.measure,
-                value: ps.measure === 'dist' ? Number((state.unit === 'mi' ? ps.value / KM_PER_MI : ps.value).toFixed(2)) : Math.round(ps.value / 60),
-                repeats: ps.repeats
-              });
-              expanded.push({
-                id: nextId++,
-                label: 'Recovery',
-                zone: ps.recZone || 'easy',
-                measure: ps.recDist ? 'dist' : 'time',
-                value: ps.recDist ? Number((state.unit === 'mi' ? ps.recDist / KM_PER_MI : ps.recDist).toFixed(2)) : Math.round(ps.recTime / 60),
-                repeats: ps.repeats
-              });
-            } else {
-              expanded.push({
-                id: nextId++,
-                label: ps.label,
-                zone: ps.zone,
-                measure: ps.measure,
-                value: ps.measure === 'dist' ? Number((state.unit === 'mi' ? ps.value / KM_PER_MI : ps.value).toFixed(2)) : Math.round(ps.value / 60),
-                repeats: ps.repeats
-              });
-            }
-          });
-          state.steps = expanded;
-          saveState();
-          renderBuilder();
-          showToast(`Loaded ${mode.name} workout`);
-        });
-      }
-
-      function renderBuilder() {
-        const listEl = document.getElementById('stepList');
-        const distUnitLabel = state.unit === 'mi' ? 'mi' : 'km';
-
-        listEl.innerHTML = state.steps.map(step => `
-          <div class="step-row" data-id="${step.id}">
-            <div class="field">
-              <label>Label</label>
-              <input type="text" class="step-label" value="${escapeHtml(step.label)}" />
-            </div>
-            <div class="field">
-              <label>Zone</label>
-              <select class="step-zone">
-                ${MODES.map(m => `<option value="${m.id}" ${step.zone === m.id ? 'selected' : ''}>${m.name}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field">
-              <label>Measure</label>
-              <select class="step-measure">
-                <option value="dist" ${step.measure === 'dist' ? 'selected' : ''}>Distance (${distUnitLabel})</option>
-                <option value="time" ${step.measure === 'time' ? 'selected' : ''}>Time (min)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>${step.measure === 'dist' ? `Dist (${distUnitLabel})` : 'Minutes'}</label>
-              <input type="number" class="step-value mono" min="0.1" max="100" step="0.1" value="${step.value}" />
-            </div>
-            <div class="field">
-              <label>Repeats</label>
-              <input type="number" class="step-repeats mono" min="1" max="30" step="1" value="${step.repeats}" />
-            </div>
-            <div class="step-remove-wrap">
-              <button type="button" class="icon-btn step-remove" title="Remove block" aria-label="Remove block">✕</button>
-            </div>
+        document.getElementById('zonesGrid').innerHTML = prof.zones.map(z => `
+          <div class="zone-card" style="border-top-color: ${z.color};">
+            <div class="zone-name">${z.name}</div>
+            <div class="zone-hr">${z.hr}</div>
+            <div class="zone-pace mono" style="color: ${z.color};">${P.formatPace(z.lowKm, state.unit)}–${P.formatPace(z.highKm, state.unit)} ${unitLabel}</div>
+            <p class="zone-why">${z.why}</p>
           </div>
         `).join('');
 
-        renderSplits();
-      }
+        renderPlans(prof, unitLabel);
 
-      function computeLaps() {
-        const laps = [];
-        let elapsedSec = 0;
-        let totalDistKm = 0;
-
-        state.steps.forEach(step => {
-          const reps = Math.max(1, Math.min(30, parseInt(step.repeats, 10) || 1));
-          const paceKm = getModePaceSecPerKm(step.zone);
-          const modeObj = MODES.find(m => m.id === step.zone) || MODES[0];
-
-          for (let r = 1; r <= reps; r++) {
-            let lapDistKm = 0;
-            let lapSec = 0;
-            const val = Math.max(0.05, Number(step.value) || 1);
-
-            if (step.measure === 'dist') {
-              lapDistKm = state.unit === 'mi' ? val * KM_PER_MI : val;
-              lapSec = lapDistKm * paceKm;
-            } else {
-              lapSec = val * 60;
-              lapDistKm = lapSec / paceKm;
-            }
-
-            elapsedSec += lapSec;
-            totalDistKm += lapDistKm;
-
-            laps.push({
-              num: laps.length + 1,
-              segment: reps > 1 ? `${step.label} (${r}/${reps})` : step.label,
-              zoneName: modeObj.name,
-              pillClass: modeObj.pillClass,
-              distDisplay: state.unit === 'mi' ? `${(lapDistKm / KM_PER_MI).toFixed(2)} mi` : `${lapDistKm.toFixed(2)} km`,
-              paceDisplay: `${formatPace(paceKm)} ${state.unit === 'mi' ? '/mi' : '/km'}`,
-              splitDisplay: formatHMS(lapSec),
-              elapsedDisplay: formatHMS(elapsedSec)
-            });
-          }
-        });
-
-        return { laps, totalDistKm, elapsedSec };
-      }
-
-      function renderSplits() {
-        const { laps, totalDistKm, elapsedSec } = computeLaps();
-        const avgPaceKm = totalDistKm > 0 ? elapsedSec / totalDistKm : getEquivalent5kPaceSecPerKm();
-        const unitLabel = state.unit === 'mi' ? 'mi' : 'km';
-        const totalDistDisplay = state.unit === 'mi' ? (totalDistKm / KM_PER_MI).toFixed(2) : totalDistKm.toFixed(2);
-
-        document.getElementById('workoutSummary').innerHTML = `
-          <div class="stat-box">
-            <div class="stat-label">Total Distance</div>
-            <div class="stat-val mono">${totalDistDisplay} ${unitLabel}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Est. Duration</div>
-            <div class="stat-val mono">${formatHMS(elapsedSec)}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Avg Pace</div>
-            <div class="stat-val mono">${formatPace(avgPaceKm)} /${unitLabel}</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Total Laps</div>
-            <div class="stat-val mono">${laps.length}</div>
-          </div>
-        `;
-
-        document.getElementById('splitsBody').innerHTML = laps.map(l => `
-          <tr>
-            <td class="mono">${l.num}</td>
-            <td>${escapeHtml(l.segment)}</td>
-            <td><span class="lap-tag ${l.pillClass}">${l.zoneName}</span></td>
-            <td class="mono">${l.distDisplay}</td>
-            <td class="mono">${l.paceDisplay}</td>
-            <td class="mono"><strong>${l.splitDisplay}</strong></td>
-            <td class="mono">${l.elapsedDisplay}</td>
-          </tr>
+        document.getElementById('methodsGrid').innerHTML = Object.values(prof.methods).map(m => `
+          <a class="method-card" href="./methods/${m.slug}/">
+            <div class="method-top">
+              <span class="method-title">${m.name}</span>
+              <span class="method-pace mono">${P.formatPace(m.paceLowKm, state.unit)} ${unitLabel}</span>
+            </div>
+            ${P.getMethodSvg(m.svgType)}
+            <p class="method-desc">${m.tagline}</p>
+            <span class="method-link">Open ${m.name} Guide →</span>
+          </a>
         `).join('');
       }
 
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, ch => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
+      function renderPlans(prof, unitLabel) {
+        const easy = `${P.formatPace(prof.zones[1].lowKm, state.unit)}–${P.formatPace(prof.zones[1].highKm, state.unit)} ${unitLabel}`;
+        const tempo = `${P.formatPace(prof.zones[3].lowKm, state.unit)}–${P.formatPace(prof.zones[3].highKm, state.unit)} ${unitLabel}`;
+        const interval = `${P.formatPace(prof.base5kPaceKm - 8, state.unit)} ${unitLabel}`;
+        const race5k = `${P.formatPace(prof.base5kPaceKm, state.unit)} ${unitLabel}`;
+        const milePace = `${P.formatPace(prof.baseMilePaceKm, state.unit)} ${unitLabel}`;
+
+        const plans = {
+          '5k': [
+            { week: 'Week 1 · Aerobic Base + Speed Intro', days: [
+              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 5 × 400m @ ${interval} (90s jog)`,
+              `<strong>Sat:</strong> 25 min Recovery @ Zone 1–2`,
+              `<strong>Sun:</strong> 45 min Long Run @ ${easy}`
+            ]},
+            { week: 'Week 2 · VO2max Progression', days: [
+              `<strong>Tue:</strong> 40 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 6 × 400m @ ${race5k} (75s jog)`,
+              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
+              `<strong>Sun:</strong> 55 min Long Run @ ${easy}`
+            ]},
+            { week: 'Week 3 · Threshold & Stamina', days: [
+              `<strong>Tue:</strong> 40 min Easy + 4 strides`,
+              `<strong>Thu:</strong> 3 × 5 min @ ${tempo} (2m jog)`,
+              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
+              `<strong>Sun:</strong> 60 min Long Run @ ${easy}`
+            ]},
+            { week: 'Week 4 · Taper & 5K Race', days: [
+              `<strong>Tue:</strong> 30 min Easy + 4 strides`,
+              `<strong>Thu:</strong> 3 × 400m @ ${race5k} (90s rest)`,
+              `<strong>Sat:</strong> 15 min shakeout or rest`,
+              `<strong>Sun:</strong> 5K Time Trial @ ${race5k}`
+            ]}
+          ],
+          '10k': [
+            { week: 'Week 1 · Endurance Foundation', days: [
+              `<strong>Tue:</strong> 40 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 3 × 6 min @ ${tempo} (90s jog)`,
+              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
+              `<strong>Sun:</strong> 60 min Long Run @ ${easy}`
+            ]},
+            { week: 'Week 2 · Cruise Intervals', days: [
+              `<strong>Tue:</strong> 45 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 4 × 1.5 km @ ${tempo} (1m jog)`,
+              `<strong>Sat:</strong> 30 min Recovery @ Zone 1–2`,
+              `<strong>Sun:</strong> 65 min Long Run @ ${easy}`
+            ]},
+            { week: 'Week 3 · Peak Volume', days: [
+              `<strong>Tue:</strong> 45 min Easy + 4 strides`,
+              `<strong>Thu:</strong> 25 min Continuous @ ${tempo}`,
+              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
+              `<strong>Sun:</strong> 70 min Progressive Long Run`
+            ]},
+            { week: 'Week 4 · Freshen & Race', days: [
+              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 3 × 1 km @ ${tempo} (2m jog)`,
+              `<strong>Sat:</strong> 15 min shakeout`,
+              `<strong>Sun:</strong> 10K Goal Effort`
+            ]}
+          ],
+          'mile': [
+            { week: 'Week 1 · Neuromuscular Speed', days: [
+              `<strong>Tue:</strong> 30 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 8 × 200m @ ${milePace} (200m walk)`,
+              `<strong>Sat:</strong> 25 min Easy + 4 strides`,
+              `<strong>Sun:</strong> 40 min Easy @ ${easy}`
+            ]},
+            { week: 'Week 2 · 400m Rhythm', days: [
+              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
+              `<strong>Thu:</strong> 6 × 400m @ ${milePace} (90s rest)`,
+              `<strong>Sat:</strong> 25 min Recovery`,
+              `<strong>Sun:</strong> 45 min Easy @ ${easy}`
+            ]},
+            { week: 'Week 3 · Race-Specific Repeats', days: [
+              `<strong>Tue:</strong> 35 min Easy + 4 strides`,
+              `<strong>Thu:</strong> 3 × 600m @ ${milePace} (2m rest)`,
+              `<strong>Sat:</strong> 25 min Easy`,
+              `<strong>Sun:</strong> 45 min Easy @ ${easy}`
+            ]},
+            { week: 'Week 4 · Taper & Mile Trial', days: [
+              `<strong>Tue:</strong> 25 min Easy + 4 strides`,
+              `<strong>Thu:</strong> 3 × 200m @ ${milePace} (full rest)`,
+              `<strong>Sat:</strong> Rest or 15 min shakeout`,
+              `<strong>Sun:</strong> 1 Mile All-Out @ ${milePace}`
+            ]}
+          ]
+        };
+
+        document.querySelectorAll('.plan-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.plan === state.activePlan);
+        });
+
+        const selected = plans[state.activePlan] || plans['5k'];
+        document.getElementById('weeksGrid').innerHTML = selected.map(w => `
+          <div class="week-card">
+            <h3>${w.week}</h3>
+            <ul>${w.days.map(d => `<li>${d}</li>`).join('')}</ul>
+          </div>
+        `).join('');
       }
 
-      function updateAll() {
-        syncInputsFromState();
-        renderHeroAndEquiv();
-        renderModes();
-        renderSplits();
-        saveState();
+      function showDashboard(show) {
+        onboarding.classList.toggle('hidden', show);
+        dashboard.classList.toggle('hidden', !show);
+        editBtn.classList.toggle('hidden', !show);
+        if (show) renderDashboard();
       }
 
-      // Event Listeners
+      // Events
       document.querySelectorAll('.unit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const newUnit = btn.dataset.unit;
-          if (newUnit === state.unit) return;
-          // Convert distance-based steps smoothly
-          state.steps = state.steps.map(s => {
-            if (s.measure !== 'dist') return s;
-            const converted = newUnit === 'mi' ? s.value / KM_PER_MI : s.value * KM_PER_MI;
-            return { ...s, value: Number(converted.toFixed(2)) };
-          });
-          state.unit = newUnit;
-          saveState();
-          syncInputsFromState();
-          renderHeroAndEquiv();
-          renderModes();
-          renderBuilder();
+          state.unit = btn.dataset.unit;
+          P.saveState(state);
+          renderUnits();
+          if (state.onboarded) renderDashboard();
         });
       });
 
-      document.getElementById('resetBaselineBtn').addEventListener('click', () => {
-        state = structuredClone(DEFAULT_STATE);
-        nextId = 10;
-        saveState();
-        syncInputsFromState();
-        renderHeroAndEquiv();
-        renderModes();
-        renderBuilder();
-        showToast('Reset to 24:30 5K baseline');
+      document.getElementById('demoTimesBtn').addEventListener('click', () => {
+        mileInput.value = '7:25';
+        fiveKInput.value = '24:30';
+        tenKInput.value = '51:00';
       });
 
-      function onRaceTimeOrDistChange() {
-        state.distanceSelect = raceDistanceSelect.value;
-        state.customDistanceKm = Math.max(0.4, Number(customDistInput.value) || 5);
-        const h = Math.max(0, parseInt(timeHours.value, 10) || 0);
-        const m = Math.max(0, Math.min(59, parseInt(timeMinutes.value, 10) || 0));
-        const s = Math.max(0, Math.min(59, parseInt(timeSeconds.value, 10) || 0));
-        state.totalSeconds = Math.max(60, h * 3600 + m * 60 + s);
-        updateAll();
-      }
-
-      [raceDistanceSelect, customDistInput, timeHours, timeMinutes, timeSeconds].forEach(el => {
-        el.addEventListener('input', onRaceTimeOrDistChange);
-        el.addEventListener('change', onRaceTimeOrDistChange);
-      });
-
-      function onDirectPaceChange() {
-        const pm = Math.max(1, parseInt(paceMin.value, 10) || 0);
-        const ps = Math.max(0, Math.min(59, parseInt(paceSec.value, 10) || 0));
-        const paceInputSec = Math.max(90, pm * 60 + ps);
-        const paceSecPerKm = state.unit === 'mi' ? paceInputSec / KM_PER_MI : paceInputSec;
-        state.totalSeconds = Math.round(paceSecPerKm * getSelectedDistanceKm());
-        updateAll();
-      }
-
-      [paceMin, paceSec].forEach(el => {
-        el.addEventListener('input', onDirectPaceChange);
-        el.addEventListener('change', onDirectPaceChange);
-      });
-
-      document.querySelectorAll('.preset-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          state.distanceSelect = '5';
-          state.totalSeconds = Number(chip.dataset['5k']);
-          updateAll();
-        });
-      });
-
-      document.getElementById('modeTabs').addEventListener('click', e => {
-        const btn = e.target.closest('.mode-tab');
-        if (!btn) return;
-        state.activeMode = btn.dataset.mode;
-        saveState();
-        renderModes();
-      });
-
-      document.getElementById('addStepBtn').addEventListener('click', () => {
-        state.steps.push({
-          id: nextId++,
-          label: 'Custom Block',
-          zone: state.activeMode,
-          measure: 'dist',
-          value: 1.0,
-          repeats: 1
-        });
-        saveState();
-        renderBuilder();
-      });
-
-      document.getElementById('stepList').addEventListener('input', e => {
-        const row = e.target.closest('.step-row');
-        if (!row) return;
-        const id = Number(row.dataset.id);
-        const step = state.steps.find(s => s.id === id);
-        if (!step) return;
-
-        if (e.target.classList.contains('step-label')) step.label = e.target.value;
-        if (e.target.classList.contains('step-zone')) step.zone = e.target.value;
-        if (e.target.classList.contains('step-measure')) {
-          step.measure = e.target.value;
-          step.value = step.measure === 'dist' ? 1.0 : 5;
-          saveState();
-          renderBuilder();
-          return;
+      document.getElementById('timesForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const m = P.parseTimeStr(mileInput.value);
+        const f = P.parseTimeStr(fiveKInput.value);
+        const t = P.parseTimeStr(tenKInput.value);
+        if (!m && !f && !t) {
+          fiveKInput.value = '24:30';
+          state.fiveKSec = 24 * 60 + 30;
+        } else {
+          state.mileSec = m;
+          state.fiveKSec = f;
+          state.tenKSec = t;
         }
-        if (e.target.classList.contains('step-value')) step.value = Math.max(0.1, Number(e.target.value) || 0.1);
-        if (e.target.classList.contains('step-repeats')) step.repeats = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 1));
-
-        saveState();
-        renderSplits();
+        state.onboarded = true;
+        P.saveState(state);
+        showDashboard(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('stepList').addEventListener('click', e => {
-        const btn = e.target.closest('.step-remove');
-        if (!btn) return;
-        const row = btn.closest('.step-row');
-        const id = Number(row.dataset.id);
-        if (state.steps.length <= 1) {
-          showToast('Keep at least 1 workout block');
-          return;
-        }
-        state.steps = state.steps.filter(s => s.id !== id);
-        saveState();
-        renderBuilder();
+      editBtn.addEventListener('click', () => {
+        populateInputs();
+        showDashboard(false);
       });
 
-      document.getElementById('copySplitsBtn').addEventListener('click', async () => {
-        const { laps, totalDistKm, elapsedSec } = computeLaps();
-        const unitLabel = state.unit === 'mi' ? 'mi' : 'km';
-        const totalDistDisplay = state.unit === 'mi' ? (totalDistKm / KM_PER_MI).toFixed(2) : totalDistKm.toFixed(2);
-        const lines = [
-          `PacePro Workout (${totalDistDisplay} ${unitLabel} · ${formatHMS(elapsedSec)})`,
-          ...laps.map(l => `${l.num}. ${l.segment} [${l.zoneName}] — ${l.distDisplay} @ ${l.paceDisplay} → ${l.splitDisplay} (Elapsed ${l.elapsedDisplay})`)
-        ];
-        try {
-          await navigator.clipboard.writeText(lines.join('\n'));
-          showToast('Splits copied to clipboard');
-        } catch {
-          showToast('Copy unavailable in this browser');
-        }
+      document.getElementById('planTabs').addEventListener('click', e => {
+        const tab = e.target.closest('.plan-tab');
+        if (!tab) return;
+        state.activePlan = tab.dataset.plan;
+        P.saveState(state);
+        renderDashboard();
       });
 
       // Init
-      syncInputsFromState();
-      renderHeroAndEquiv();
-      renderModes();
-      renderBuilder();
+      renderUnits();
+      populateInputs();
+      showDashboard(Boolean(state.onboarded && (state.mileSec || state.fiveKSec || state.tenKSec)));
     })();
   </script>
 </body>

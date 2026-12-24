@@ -96,6 +96,7 @@
         <button type="button" class="app-tab active" data-view="plans">6-Day Plan</button>
         <button type="button" class="app-tab" data-view="zones">My Zones</button>
         <button type="button" class="app-tab" data-view="methods">Method Guides</button>
+        <button type="button" class="app-tab" data-view="guide">Training Guide</button>
       </nav>
 
       <!-- View 1: 6-Day Training Plans (Default!) -->
@@ -151,11 +152,48 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">Training Method Guides</h2>
-            <p class="section-sub">Open any method folder for personalized workouts &amp; lap splits</p>
+            <p class="section-sub">Open any method folder for plain-English how-to, workouts &amp; lap splits</p>
           </div>
         </div>
 
         <div class="methods-grid" id="methodsGrid"></div>
+      </section>
+
+      <!-- View 4: Complete Running Training Guide (Hal Higdon + Runner's World) -->
+      <section class="section hidden" id="viewGuide">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Essential Running Training Guide</h2>
+            <p class="section-sub">Practical habits from Hal Higdon, Jack Daniels &amp; Runner’s World—made simple</p>
+          </div>
+        </div>
+
+        <div class="workout-cards">
+          <div class="workout-card">
+            <h3>1. 5-Min Dynamic Warm-Up</h3>
+            <p>Never static-stretch cold muscles before running. Spend 5 minutes doing leg swings, walking lunges, high knees, or a brisk 5-minute walk before you start.</p>
+          </div>
+          <div class="workout-card">
+            <h3>2. The Talk Test (Pacing Rule)</h3>
+            <p>For 4 out of your 6 runs, you should be able to speak in full sentences. If you’re gasping, slow down—easy miles build your engine without burning you out.</p>
+          </div>
+          <div class="workout-card">
+            <h3>3. Avoid the #1 Mistake (10% Rule)</h3>
+            <p>Don’t jump your weekly distance by more than 10% at once. Sharp joint or shin pain means stop and walk; normal muscle tiredness is okay.</p>
+          </div>
+          <div class="workout-card">
+            <h3>4. Hydration &amp; Fueling</h3>
+            <p>Sip water steadily through the day (don’t chug right before running). On runs over 45–60 min, bring water or electrolytes. Eat carbs + protein within 45 min after finishing.</p>
+          </div>
+          <div class="workout-card">
+            <h3>5. Cooldown &amp; Static Stretches</h3>
+            <p>Never stop dead after a hard run. Walk 5 minutes to bring your heart rate down, then hold 30–60s static stretches for calves, quads, hamstrings, and hips.</p>
+          </div>
+          <div class="workout-card">
+            <h3>6. Respect Your Rest Day</h3>
+            <p>Fitness actually happens while you rest and sleep—not while you’re running. Keep Monday as a true recovery day so you fly on Tuesday &amp; Thursday.</p>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -197,6 +235,7 @@
         document.getElementById('viewPlans').classList.toggle('hidden', state.activeView !== 'plans');
         document.getElementById('viewZones').classList.toggle('hidden', state.activeView !== 'zones');
         document.getElementById('viewMethods').classList.toggle('hidden', state.activeView !== 'methods');
+        document.getElementById('viewGuide').classList.toggle('hidden', state.activeView !== 'guide');
       }
 
       function renderDashboard() {

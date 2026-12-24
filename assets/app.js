@@ -31,7 +31,21 @@
 
   function parseTimeStr(str) {
     if (!str || !String(str).trim()) return null;
-    const clean = String(str).trim();
+    const clean = String(str).trim().replace(/[.\s]+/g, ':');
+    if (/^\d+$/.test(clean)) {
+      if (clean.length <= 2) return Number(clean) * 60;
+      if (clean.length === 3 || clean.length === 4) {
+        const sec = Number(clean.slice(-2));
+        const min = Number(clean.slice(0, -2));
+        return min * 60 + sec;
+      }
+      if (clean.length >= 5) {
+        const sec = Number(clean.slice(-2));
+        const min = Number(clean.slice(-4, -2));
+        const hr = Number(clean.slice(0, -4));
+        return hr * 3600 + min * 60 + sec;
+      }
+    }
     const parts = clean.split(':').map(p => Number(p.trim()));
     if (parts.some(n => Number.isNaN(n) || n < 0)) return null;
     if (parts.length === 1) return parts[0] * 60;

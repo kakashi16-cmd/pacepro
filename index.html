@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#101114" />
   <title>PacePro — Your Personal Running Coach</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=4" />
+  <link rel="stylesheet" href="./assets/styles.css?v=5" />
 </head>
 <body>
   <div class="wrap">
@@ -64,18 +64,18 @@
         <div class="time-inputs-grid">
           <div class="time-box">
             <label for="mileInput">1 Mile Time <span class="hint">Speed</span></label>
-            <input type="text" id="mileInput" placeholder="7:25" inputmode="numeric" />
-            <span class="sub">Format: MM:SS (e.g. 7:25)</span>
+            <input type="text" id="mileInput" placeholder="7:25" autocomplete="off" />
+            <span class="sub">e.g. 7:25 or 725</span>
           </div>
           <div class="time-box">
             <label for="fiveKInput">5K Time <span class="hint">VO2max</span></label>
-            <input type="text" id="fiveKInput" placeholder="24:30" inputmode="numeric" />
-            <span class="sub">Format: MM:SS (e.g. 24:30)</span>
+            <input type="text" id="fiveKInput" placeholder="24:30" autocomplete="off" />
+            <span class="sub">e.g. 24:30 or 2430</span>
           </div>
           <div class="time-box">
             <label for="tenKInput">10K Time <span class="hint">Endurance</span></label>
-            <input type="text" id="tenKInput" placeholder="51:00" inputmode="numeric" />
-            <span class="sub">Format: MM:SS or H:MM:SS</span>
+            <input type="text" id="tenKInput" placeholder="51:00" autocomplete="off" />
+            <span class="sub">e.g. 51:00 or 1:10:10</span>
           </div>
         </div>
 
@@ -200,7 +200,7 @@
     <p class="footer-note">PacePro · Saved locally in your browser · Zero tracking</p>
   </div>
 
-  <script src="./assets/app.js?v=4"></script>
+  <script src="./assets/app.js?v=5"></script>
   <script>
     (function () {
       const P = window.PacePro;

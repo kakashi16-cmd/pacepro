@@ -17,9 +17,28 @@
     document.getElementById('methodTagline').textContent = method.tagline;
     document.getElementById('methodPaceRange').textContent =
       `${P.formatPace(method.paceLowKm, state.unit)} – ${P.formatPace(method.paceHighKm, state.unit)} ${unitLabel}`;
-    document.getElementById('methodHr').textContent = method.hr;
+    document.getElementById('methodHr').textContent = `${method.hr} · Effort: ${method.rpe}`;
     document.getElementById('methodSvg').innerHTML = P.getMethodSvg(method.svgType);
-    document.getElementById('methodScience').textContent = method.science;
+
+    document.getElementById('methodScience').innerHTML = `
+      <p style="margin: 0 0 14px; font-size: 15px; color: var(--text);">${method.science}</p>
+      <div class="profile-banner" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px;">
+        <div class="stat-tile">
+          <div class="stat-k">🗣️ Talk Test</div>
+          <div style="font-size: 14px; margin-top: 4px; color: var(--text);">${method.talkTest}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-k">⚠️ Common Mistake to Avoid</div>
+          <div style="font-size: 14px; margin-top: 4px; color: var(--text);">${method.avoid}</div>
+        </div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-k">✅ How To Do It (Step-by-Step)</div>
+        <ol style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-muted);">
+          ${method.howTo.map(step => `<li>${step}</li>`).join('')}
+        </ol>
+      </div>
+    `;
 
     document.getElementById('workoutsGrid').innerHTML = method.workouts.map(w => `
       <div class="workout-card">

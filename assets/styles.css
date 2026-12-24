@@ -415,12 +415,87 @@ a {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
+  padding: 14px 16px;
   display: flex;
   gap: 12px;
   align-items: center;
+  justify-content: space-between;
   font-size: 14px;
   color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.day-item:hover {
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.day-item.done {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.day-item.is-rest {
+  opacity: 0.72;
+}
+
+.day-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.day-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: transparent;
+  transition: all 0.15s ease;
+}
+
+.day-item.done .day-check {
+  background: var(--z2);
+  border-color: var(--z2);
+  color: #061812;
+}
+
+.coach-note {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(251, 191, 36, 0.06));
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.week-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.progress-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--z2);
+  background: rgba(52, 211, 153, 0.12);
+  padding: 5px 11px;
+  border-radius: 999px;
 }
 
 .day-item strong {

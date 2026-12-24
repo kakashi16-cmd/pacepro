@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1117" />
+  <meta name="theme-color" content="#101114" />
   <title>PacePro — Your Personal Running Zones &amp; Training Plans</title>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
@@ -35,19 +35,27 @@
           <span class="welcome-eyebrow">Welcome, Runner</span>
           <h2 class="welcome-title">Let’s find your personal training zones.</h2>
           <p class="welcome-desc">
-            Enter your recent <strong>1 Mile</strong>, <strong>5K</strong>, and <strong>10K</strong> times below.
-            Don’t have all three? Enter at least one—we’ll estimate the rest using Jack Daniels’ VDOT &amp; 80/20 polarized science.
+            Share your recent <strong>1 Mile</strong>, <strong>5K</strong>, and <strong>10K</strong> times.
+            Only know one or two? That’s plenty—we’ll estimate the rest using Jack Daniels’ VDOT &amp; 80/20 polarized science.
           </p>
         </div>
         <div aria-hidden="true">
-          <!-- Friendly Track & Pace SVG Graphic -->
-          <svg viewBox="0 0 260 140" width="100%" height="140">
-            <rect x="10" y="20" width="240" height="100" rx="50" fill="none" stroke="#243344" stroke-width="14"/>
-            <rect x="10" y="20" width="240" height="100" rx="50" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 8"/>
-            <circle cx="62" cy="20" r="7" fill="#34d399"/>
-            <circle cx="196" cy="120" r="7" fill="#fb923c"/>
-            <text x="130" y="66" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="800" font-family="system-ui">1 Mi · 5K · 10K</text>
-            <text x="130" y="86" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">80/20 Polarized Zones</text>
+          <!-- Human Runner at Golden Hour SVG -->
+          <svg viewBox="0 0 260 150" width="100%" height="150">
+            <defs>
+              <radialGradient id="sunGlow" cx="50%" cy="45%" r="50%">
+                <stop offset="0%" stop-color="#f97316" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="176" cy="56" r="56" fill="url(#sunGlow)"/>
+            <circle cx="176" cy="56" r="22" fill="#fbbf24" opacity="0.88"/>
+            <path d="M12 118 Q 80 98, 145 108 T 248 96" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M24 128 Q 95 112, 165 120 T 242 112" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+            <g transform="translate(88, 36)" stroke="#f8f5f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="24" cy="8" r="7" fill="#f8f5f0" stroke="none"/>
+              <path d="M22 18 L 15 39 L 2 58 M 15 39 L 32 49 L 40 62 M 19 24 L 35 20 M 19 24 L 5 32"/>
+            </g>
           </svg>
         </div>
       </div>
@@ -71,15 +79,15 @@
           </div>
         </div>
 
-        <div class="welcome-actions" style="margin-top: 18px;">
+        <div class="welcome-actions" style="margin-top: 20px;">
           <button type="submit" class="primary-btn">Build My Zones &amp; Plans →</button>
           <button type="button" class="link-btn" id="demoTimesBtn">Use example (7:25 / 24:30 / 51:00)</button>
         </div>
       </form>
     </section>
 
-    <!-- Step 2: Clean Personalized Dashboard -->
-    <main id="dashboardSection" class="hidden" style="display: flex; flex-direction: column; gap: 24px;">
+    <!-- Step 2: Seamless Personalized Dashboard -->
+    <main id="dashboardSection" class="hidden" style="display: flex; flex-direction: column; gap: 36px;">
       <!-- Profile Summary -->
       <section class="section">
         <div class="section-head">
@@ -96,14 +104,14 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">Your 5 Training Zones</h2>
-            <p class="section-sub">Grounded in Jack Daniels VDOT paces &amp; 80/20 Polarized Heart Rate zones</p>
+            <p class="section-sub">Jack Daniels VDOT paces paired with 80/20 Polarized Heart Rate zones</p>
           </div>
         </div>
 
         <div class="polarized-bar" aria-label="80/20 polarized distribution">
-          <div style="width: 80%; background: linear-gradient(90deg, var(--z1), var(--z2));" title="80% Low Intensity (Z1-Z2)"></div>
-          <div style="width: 5%; background: var(--z3);" title="Minimal Gray Zone (Z3)"></div>
-          <div style="width: 15%; background: linear-gradient(90deg, var(--z4), var(--z5));" title="20% High Intensity (Z4-Z5)"></div>
+          <div style="width: 80%; background: linear-gradient(90deg, var(--z1), var(--z2));"></div>
+          <div style="width: 5%; background: var(--z3);"></div>
+          <div style="width: 15%; background: linear-gradient(90deg, var(--z4), var(--z5));"></div>
         </div>
         <div class="polarized-legend">
           <span><span class="dot" style="background: var(--z2);"></span><strong>80% Easy (Zone 1–2)</strong> — Aerobic base</span>
@@ -118,14 +126,16 @@
       <section class="section">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Suggested 4-Week Training Plans</h2>
-            <p class="section-sub">Pick a goal—every workout uses your personal paces</p>
+            <h2 class="section-title">Personalized 4-Week Training Plans</h2>
+            <p class="section-sub">Choose your schedule &amp; race focus—every pace is tuned to your times</p>
           </div>
         </div>
 
         <div class="plan-tabs" role="tablist" id="planTabs">
-          <button type="button" class="plan-tab active" data-plan="5k">5K Polarized (80/20)</button>
+          <button type="button" class="plan-tab active" data-plan="5k">5K (4-Day)</button>
+          <button type="button" class="plan-tab" data-plan="6day">6-Day Polarized</button>
           <button type="button" class="plan-tab" data-plan="10k">10K Endurance</button>
+          <button type="button" class="plan-tab" data-plan="half">Half Marathon</button>
           <button type="button" class="plan-tab" data-plan="mile">1-Mile Speed</button>
         </div>
 
@@ -196,9 +206,9 @@
             <div class="stat-s mono">${P.formatPace(prof.base10kPaceKm, state.unit)} ${unitLabel}</div>
           </div>
           <div class="stat-tile">
-            <div class="stat-k">Easy Zone 2</div>
-            <div class="stat-v mono" style="color: var(--z2);">${P.formatPace(prof.zones[1].lowKm, state.unit)}</div>
-            <div class="stat-s">${prof.zones[1].hr}</div>
+            <div class="stat-k">Half Marathon (Est.)</div>
+            <div class="stat-v mono" style="color: var(--accent-2);">${P.formatHMS(prof.effectiveHalf)}</div>
+            <div class="stat-s mono">${P.formatPace(prof.baseHalfPaceKm, state.unit)} ${unitLabel}</div>
           </div>
         `;
 
@@ -226,8 +236,14 @@
         `).join('');
       }
 
+      function dayRow(day, text) {
+        return `<li><span class="day-badge">${day}</span><span>${text}</span></li>`;
+      }
+
       function renderPlans(prof, unitLabel) {
         const easy = `${P.formatPace(prof.zones[1].lowKm, state.unit)}–${P.formatPace(prof.zones[1].highKm, state.unit)} ${unitLabel}`;
+        const rec = `${P.formatPace(prof.zones[0].lowKm, state.unit)} ${unitLabel}`;
+        const halfPace = `${P.formatPace(prof.baseHalfPaceKm, state.unit)} ${unitLabel}`;
         const tempo = `${P.formatPace(prof.zones[3].lowKm, state.unit)}–${P.formatPace(prof.zones[3].highKm, state.unit)} ${unitLabel}`;
         const interval = `${P.formatPace(prof.base5kPaceKm - 8, state.unit)} ${unitLabel}`;
         const race5k = `${P.formatPace(prof.base5kPaceKm, state.unit)} ${unitLabel}`;
@@ -236,80 +252,140 @@
         const plans = {
           '5k': [
             { week: 'Week 1 · Aerobic Base + Speed Intro', days: [
-              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 5 × 400m @ ${interval} (90s jog)`,
-              `<strong>Sat:</strong> 25 min Recovery @ Zone 1–2`,
-              `<strong>Sun:</strong> 45 min Long Run @ ${easy}`
+              dayRow('TUE', `35 min Easy @ ${easy}`),
+              dayRow('THU', `5 × 400m @ ${interval} (90s jog)`),
+              dayRow('SAT', `25 min Recovery @ ${rec}`),
+              dayRow('SUN', `45 min Long Run @ ${easy}`)
             ]},
             { week: 'Week 2 · VO2max Progression', days: [
-              `<strong>Tue:</strong> 40 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 6 × 400m @ ${race5k} (75s jog)`,
-              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
-              `<strong>Sun:</strong> 55 min Long Run @ ${easy}`
+              dayRow('TUE', `40 min Easy @ ${easy}`),
+              dayRow('THU', `6 × 400m @ ${race5k} (75s jog)`),
+              dayRow('SAT', `30 min Easy @ ${easy}`),
+              dayRow('SUN', `55 min Long Run @ ${easy}`)
             ]},
             { week: 'Week 3 · Threshold & Stamina', days: [
-              `<strong>Tue:</strong> 40 min Easy + 4 strides`,
-              `<strong>Thu:</strong> 3 × 5 min @ ${tempo} (2m jog)`,
-              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
-              `<strong>Sun:</strong> 60 min Long Run @ ${easy}`
+              dayRow('TUE', `40 min Easy + 4 × 20s strides`),
+              dayRow('THU', `3 × 5 min @ ${tempo} (2m jog)`),
+              dayRow('SAT', `30 min Easy @ ${easy}`),
+              dayRow('SUN', `60 min Long Run @ ${easy}`)
             ]},
             { week: 'Week 4 · Taper & 5K Race', days: [
-              `<strong>Tue:</strong> 30 min Easy + 4 strides`,
-              `<strong>Thu:</strong> 3 × 400m @ ${race5k} (90s rest)`,
-              `<strong>Sat:</strong> 15 min shakeout or rest`,
-              `<strong>Sun:</strong> 5K Time Trial @ ${race5k}`
+              dayRow('TUE', `30 min Easy + 4 strides`),
+              dayRow('THU', `3 × 400m @ ${race5k} (90s rest)`),
+              dayRow('SAT', `15 min shakeout or rest`),
+              dayRow('SUN', `5K Time Trial @ ${race5k}`)
+            ]}
+          ],
+          '6day': [
+            { week: 'Week 1 · 6-Day Rhythm (80/20)', days: [
+              dayRow('MON', `30 min Recovery @ ${rec}`),
+              dayRow('TUE', `5 × 800m @ ${interval} (90s jog)`),
+              dayRow('WED', `40 min Easy @ ${easy}`),
+              dayRow('THU', `35 min Easy + 4 strides`),
+              dayRow('FRI', `20 min Threshold @ ${tempo}`),
+              dayRow('SAT', `60 min Long Run @ ${easy} (Sun: Rest)`)
+            ]},
+            { week: 'Week 2 · Volume & Speed', days: [
+              dayRow('MON', `30 min Recovery @ ${rec}`),
+              dayRow('TUE', `6 × 800m @ ${interval} (90s jog)`),
+              dayRow('WED', `45 min Easy @ ${easy}`),
+              dayRow('THU', `40 min Easy + 4 strides`),
+              dayRow('FRI', `4 × 5 min @ ${tempo} (1m jog)`),
+              dayRow('SAT', `65 min Long Run @ ${easy} (Sun: Rest)`)
+            ]},
+            { week: 'Week 3 · Peak 6-Day Load', days: [
+              dayRow('MON', `35 min Recovery @ ${rec}`),
+              dayRow('TUE', `4 × 1 km @ ${race5k} (2m jog)`),
+              dayRow('WED', `45 min Easy @ ${easy}`),
+              dayRow('THU', `40 min Easy @ ${easy}`),
+              dayRow('FRI', `25 min Continuous @ ${tempo}`),
+              dayRow('SAT', `70 min Progressive Long Run (Sun: Rest)`)
+            ]},
+            { week: 'Week 4 · Taper & Peak', days: [
+              dayRow('MON', `25 min Recovery @ ${rec}`),
+              dayRow('TUE', `4 × 400m @ ${race5k} (90s jog)`),
+              dayRow('WED', `35 min Easy @ ${easy}`),
+              dayRow('THU', `25 min Easy + 4 strides`),
+              dayRow('FRI', `15 min shakeout @ ${rec}`),
+              dayRow('SAT', `Goal Race Day! (Sun: Rest)`)
             ]}
           ],
           '10k': [
             { week: 'Week 1 · Endurance Foundation', days: [
-              `<strong>Tue:</strong> 40 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 3 × 6 min @ ${tempo} (90s jog)`,
-              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
-              `<strong>Sun:</strong> 60 min Long Run @ ${easy}`
+              dayRow('TUE', `40 min Easy @ ${easy}`),
+              dayRow('THU', `3 × 6 min @ ${tempo} (90s jog)`),
+              dayRow('SAT', `30 min Easy @ ${easy}`),
+              dayRow('SUN', `60 min Long Run @ ${easy}`)
             ]},
             { week: 'Week 2 · Cruise Intervals', days: [
-              `<strong>Tue:</strong> 45 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 4 × 1.5 km @ ${tempo} (1m jog)`,
-              `<strong>Sat:</strong> 30 min Recovery @ Zone 1–2`,
-              `<strong>Sun:</strong> 65 min Long Run @ ${easy}`
+              dayRow('TUE', `45 min Easy @ ${easy}`),
+              dayRow('THU', `4 × 1.5 km @ ${tempo} (1m jog)`),
+              dayRow('SAT', `30 min Recovery @ ${rec}`),
+              dayRow('SUN', `65 min Long Run @ ${easy}`)
             ]},
             { week: 'Week 3 · Peak Volume', days: [
-              `<strong>Tue:</strong> 45 min Easy + 4 strides`,
-              `<strong>Thu:</strong> 25 min Continuous @ ${tempo}`,
-              `<strong>Sat:</strong> 30 min Easy @ ${easy}`,
-              `<strong>Sun:</strong> 70 min Progressive Long Run`
+              dayRow('TUE', `45 min Easy + 4 strides`),
+              dayRow('THU', `25 min Continuous @ ${tempo}`),
+              dayRow('SAT', `30 min Easy @ ${easy}`),
+              dayRow('SUN', `70 min Progressive Long Run`)
             ]},
             { week: 'Week 4 · Freshen & Race', days: [
-              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 3 × 1 km @ ${tempo} (2m jog)`,
-              `<strong>Sat:</strong> 15 min shakeout`,
-              `<strong>Sun:</strong> 10K Goal Effort`
+              dayRow('TUE', `35 min Easy @ ${easy}`),
+              dayRow('THU', `3 × 1 km @ ${tempo} (2m jog)`),
+              dayRow('SAT', `15 min shakeout`),
+              dayRow('SUN', `10K Goal Effort`)
+            ]}
+          ],
+          'half': [
+            { week: 'Week 1 · Half Marathon Base', days: [
+              dayRow('TUE', `45 min Easy @ ${easy}`),
+              dayRow('THU', `3 × 2 km @ ${halfPace} (90s jog)`),
+              dayRow('SAT', `35 min Easy @ ${easy}`),
+              dayRow('SUN', `75 min Long Run @ ${easy}`)
+            ]},
+            { week: 'Week 2 · Threshold & Rhythm', days: [
+              dayRow('TUE', `50 min Easy @ ${easy}`),
+              dayRow('THU', `25 min @ ${tempo}`),
+              dayRow('SAT', `40 min Easy @ ${easy}`),
+              dayRow('SUN', `85 min Long Run (last 15m @ ${halfPace})`)
+            ]},
+            { week: 'Week 3 · Peak Long Run', days: [
+              dayRow('TUE', `50 min Easy + 4 strides`),
+              dayRow('THU', `2 × 4 km @ ${halfPace} (2m jog)`),
+              dayRow('SAT', `35 min Recovery @ ${rec}`),
+              dayRow('SUN', `95 min Long Run @ ${easy}`)
+            ]},
+            { week: 'Week 4 · Taper & 21.1K Race', days: [
+              dayRow('TUE', `35 min Easy @ ${easy}`),
+              dayRow('THU', `3 × 1 km @ ${halfPace} (90s jog)`),
+              dayRow('SAT', `15 min shakeout @ ${rec}`),
+              dayRow('SUN', `Half Marathon @ ${halfPace}`)
             ]}
           ],
           'mile': [
             { week: 'Week 1 · Neuromuscular Speed', days: [
-              `<strong>Tue:</strong> 30 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 8 × 200m @ ${milePace} (200m walk)`,
-              `<strong>Sat:</strong> 25 min Easy + 4 strides`,
-              `<strong>Sun:</strong> 40 min Easy @ ${easy}`
+              dayRow('TUE', `30 min Easy @ ${easy}`),
+              dayRow('THU', `8 × 200m @ ${milePace} (200m walk)`),
+              dayRow('SAT', `25 min Easy + 4 strides`),
+              dayRow('SUN', `40 min Easy @ ${easy}`)
             ]},
             { week: 'Week 2 · 400m Rhythm', days: [
-              `<strong>Tue:</strong> 35 min Easy @ ${easy}`,
-              `<strong>Thu:</strong> 6 × 400m @ ${milePace} (90s rest)`,
-              `<strong>Sat:</strong> 25 min Recovery`,
-              `<strong>Sun:</strong> 45 min Easy @ ${easy}`
+              dayRow('TUE', `35 min Easy @ ${easy}`),
+              dayRow('THU', `6 × 400m @ ${milePace} (90s rest)`),
+              dayRow('SAT', `25 min Recovery @ ${rec}`),
+              dayRow('SUN', `45 min Easy @ ${easy}`)
             ]},
             { week: 'Week 3 · Race-Specific Repeats', days: [
-              `<strong>Tue:</strong> 35 min Easy + 4 strides`,
-              `<strong>Thu:</strong> 3 × 600m @ ${milePace} (2m rest)`,
-              `<strong>Sat:</strong> 25 min Easy`,
-              `<strong>Sun:</strong> 45 min Easy @ ${easy}`
+              dayRow('TUE', `35 min Easy + 4 strides`),
+              dayRow('THU', `3 × 600m @ ${milePace} (2m rest)`),
+              dayRow('SAT', `25 min Easy @ ${easy}`),
+              dayRow('SUN', `45 min Easy @ ${easy}`)
             ]},
             { week: 'Week 4 · Taper & Mile Trial', days: [
-              `<strong>Tue:</strong> 25 min Easy + 4 strides`,
-              `<strong>Thu:</strong> 3 × 200m @ ${milePace} (full rest)`,
-              `<strong>Sat:</strong> Rest or 15 min shakeout`,
-              `<strong>Sun:</strong> 1 Mile All-Out @ ${milePace}`
+              dayRow('TUE', `25 min Easy + 4 strides`),
+              dayRow('THU', `3 × 200m @ ${milePace} (full rest)`),
+              dayRow('SAT', `Rest or 15 min shakeout`),
+              dayRow('SUN', `1 Mile All-Out @ ${milePace}`)
             ]}
           ]
         };
@@ -322,7 +398,7 @@
         document.getElementById('weeksGrid').innerHTML = selected.map(w => `
           <div class="week-card">
             <h3>${w.week}</h3>
-            <ul>${w.days.map(d => `<li>${d}</li>`).join('')}</ul>
+            <ul>${w.days.join('')}</ul>
           </div>
         `).join('');
       }
@@ -334,7 +410,6 @@
         if (show) renderDashboard();
       }
 
-      // Events
       document.querySelectorAll('.unit-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.unit = btn.dataset.unit;
@@ -382,7 +457,6 @@
         renderDashboard();
       });
 
-      // Init
       renderUnits();
       populateInputs();
       showDashboard(Boolean(state.onboarded && (state.mileSec || state.fiveKSec || state.tenKSec)));
